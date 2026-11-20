@@ -41,7 +41,8 @@ const useServices = () => {
   const { data: dataArhive } = useGetArchiveQuery({ lat, lon });
 
   const advancedWeather = useMemo<AdvancedWeather>(() => {
-    if (!dataForecast) return { tenDays: [], oneDay: DEFAULT_ONE_DAY };
+    if (!dataForecast)
+      return { twoWeeks: [], tenDays: [], oneDay: DEFAULT_ONE_DAY };
     return advancedDaysData(dataForecast);
   }, [dataForecast]);
 
@@ -73,6 +74,7 @@ const useServices = () => {
       getTenDaysData: dataForecast ? tenDaysData(dataForecast) : [],
       getMontlyData: dataArhive ? monthlyData(dataArhive) : [],
       getTimeLineData: dataForecast ? timeLineData(dataForecast) : [],
+      getAdvancedTwoWeeksData: advancedWeather.twoWeeks,
       getAdvancedTenDaysData: advancedWeather.tenDays,
       getAdvancedOneDayData: advancedWeather.oneDay,
       getTwoWeekHourlyData: dataForecast

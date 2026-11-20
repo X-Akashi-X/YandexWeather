@@ -92,7 +92,7 @@ export const weatherApi = createApi({
           longitude: lon,
           timezone: "auto",
           past_days: 1,
-          forecast_days: 14,
+          forecast_days: 15,
           wind_speed_unit: "ms",
           daily: FORECAST_DAILY_FIELDS,
           hourly: FORECAST_HOURLY_FIELDS,

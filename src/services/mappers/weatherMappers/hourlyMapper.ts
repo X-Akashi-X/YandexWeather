@@ -439,7 +439,7 @@ export const advancedDaysData = (dataForecast: ApiForecast) => {
       advancedWeekday: new Date(date).toLocaleDateString("ru-RU", {
         weekday: "long",
       }),
-      advancedWeekend: new Date(date).getDay(),
+      advancedWeekdayCode: new Date(date).getDay(),
       morning: averageData(dayData.morning),
       day: averageData(dayData.day),
       evening: averageData(dayData.evening),
@@ -470,8 +470,9 @@ export const advancedDaysData = (dataForecast: ApiForecast) => {
     };
   });
 
+  const twoWeeks = forecast.slice(1, 15);
   const tenDays = forecast.slice(1, 11);
-  const oneDay = forecast[0];
+  const oneDay = forecast[1];
 
-  return { tenDays, oneDay };
+  return { twoWeeks, tenDays, oneDay };
 };

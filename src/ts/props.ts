@@ -3,6 +3,8 @@ import type {
   getMoonPhase,
 } from "@utils/categories/categories";
 import type {
+  AdvancedDayItem,
+  DetailedForecastPeriod,
   MonthlyDailyData,
   MonthlyMoonPhaseGroup,
   PeriodAverages,
@@ -12,6 +14,11 @@ import type { Dispatch, SetStateAction } from "react";
 {
   /*DetailedForecast*/
 }
+export type DetailedForecastProps = {
+  data: AdvancedDayItem[] | DetailedForecastPeriod;
+  isTo?: boolean;
+};
+
 type TimeOfDayItems = {
   timeOfDay: string;
   temp: string;

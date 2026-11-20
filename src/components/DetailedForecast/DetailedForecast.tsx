@@ -1,18 +1,18 @@
 import styles from "./detailedForecast.module.scss";
-import useServices from "@services/useServices";
 import { Link } from "react-router-dom";
 import { SATURDAY, SUNDAY } from "@constants/daysCodes";
 import { Humidity, LightArc, Pressure, Sunrise, Sunset, WaterTemp } from ".";
 import TimeOfDayForecast from "./components/TimeOfDayForecast/TimeOfDayForecast";
 import { getTimeOfDayForecastConfig } from "./config";
 import { getDayItemAttributes, getDayItemDayLabel } from "@utils/formatters";
+import type { DetailedForecastProps } from "@ts/props";
 
-const DetailedForecast = () => {
-  const { getAdvancedTenDaysData } = useServices();
+const DetailedForecast = ({ data, isTo }: DetailedForecastProps) => {
+  const formattedData = "dataPeriod" in data ? data.dataPeriod : data;
 
   return (
     <section className={styles.section_wrapper}>
-      {getAdvancedTenDaysData.map(
+      {formattedData.map(
         (
           {
             morning,
@@ -23,7 +23,7 @@ const DetailedForecast = () => {
             advancedUVCategory,
             advancedWeekday,
             advancedDate,
-            advancedWeekend,
+            advancedWeekdayCode,
             advancedAvgWaterTemp,
             advancedSunDay,
             advancedSunrise,
@@ -44,15 +44,15 @@ const DetailedForecast = () => {
             night,
           });
 
-          const itemAttributes = getDayItemAttributes(i, advancedWeekend);
+          const itemAttributes = getDayItemAttributes(i, advancedWeekdayCode);
 
-          return (
-            <Link to="/" className={styles.main_wrapper} key={advancedDateKey}>
+          const content = (
+            <>
               <div {...itemAttributes} className={styles.grid_forecast_wrapper}>
                 <h3
-                  className={`${styles.forecast_date_gr} ${styles.title_date} ${advancedWeekend === SATURDAY || advancedWeekend === SUNDAY ? styles.weekend_day : ""}`}
+                  className={`${styles.forecast_date_gr} ${styles.title_date} ${advancedWeekdayCode === SATURDAY || advancedWeekdayCode === SUNDAY ? styles.weekend_day : ""}`}
                 >
-                  {getDayItemDayLabel(i, advancedWeekday)},{" "}
+                  {getDayItemDayLabel(advancedWeekday)},{" "}
                   <span className={styles.advanced_date}>{advancedDate}</span>
                 </h3>
                 <div className={`${styles.category_title} small_grey_text`}>
@@ -131,7 +131,22 @@ const DetailedForecast = () => {
                   </p>
                 </div>
               </div>
+            </>
+          );
+
+          return isTo ? (
+            <Link
+              to="details/10-day-weather"
+              state={{ scrollToDay: i }}
+              className={styles.main_wrapper}
+              key={advancedDateKey}
+            >
+              {content}
             </Link>
+          ) : (
+            <div className={styles.main_wrapper} key={advancedDateKey}>
+              {content}
+            </div>
           );
         },
       )}

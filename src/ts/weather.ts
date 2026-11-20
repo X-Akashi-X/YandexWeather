@@ -1,3 +1,4 @@
+import { DETAILS_PERIOD } from "@constants/components/details";
 import type {
   defaultCategoryType,
   getMoonPhase,
@@ -22,6 +23,11 @@ export type DefaultCategoryUV = DefaultCategory & {
   imgUV: string;
   bgGradient: string;
   attributeImgs: string[];
+};
+
+export type DetailedForecastPeriod = {
+  dataPeriod: AdvancedDayItem[];
+  periodTitle: string;
 };
 
 export type PeriodData = {
@@ -50,7 +56,7 @@ export type AdvancedDayItem = {
   advancedDateKey: string;
   advancedDate: string;
   advancedWeekday: string;
-  advancedWeekend: number;
+  advancedWeekdayCode: number;
   morning: PeriodAverages;
   day: PeriodAverages;
   evening: PeriodAverages;
@@ -69,6 +75,7 @@ export type AdvancedDayItem = {
 };
 
 export type AdvancedWeather = {
+  twoWeeks: AdvancedDayItem[];
   tenDays: AdvancedDayItem[];
   oneDay: AdvancedDayItem;
 };
@@ -152,3 +159,9 @@ export type MonthlyDailyData = {
   isCurrentMonth: boolean;
   monthlyPhases: MonthlyMoonPhaseGroup[];
 };
+
+export type DetailsPeriod = (typeof DETAILS_PERIOD)[number];
+
+export const isDetailsPeriod = (
+  value: string | undefined,
+): value is DetailsPeriod => DETAILS_PERIOD.some((period) => period === value);

@@ -22,15 +22,6 @@ const Header = () => {
   const settingsRef = useRef<HTMLDivElement>(null);
 
   /**
-   * Toggles the boolean visibility state of a dropdown menu.
-   *
-   * @param setActive - React state setter function controlling the dropdown's open state.
-   */
-  function toggleDropdown(setActive: Dispatch<SetStateAction<boolean>>) {
-    setActive((prev) => !prev);
-  }
-
-  /**
    * Closes an active dropdown when a mousedown event occurs outside its referenced container element.
    *
    * @param e - The native DOM `MouseEvent`.
@@ -96,7 +87,7 @@ const Header = () => {
           <div ref={menuRef} className={styles.menu_container}>
             <button
               className={styles.button_bg}
-              onClick={() => toggleDropdown(setActiveMoreDropdown)}
+              onClick={() => setActiveMoreDropdown((prev) => !prev)}
             >
               <span className={styles.text_more}>Ещё</span>{" "}
               <span className={styles.text_menu}>Меню</span>{" "}
@@ -106,7 +97,9 @@ const Header = () => {
                 className={activeMoreDropdown ? "rotate180" : ""}
               />
             </button>
-            {activeMoreDropdown && <MenuDropdown />}
+            {activeMoreDropdown && (
+              <MenuDropdown setActiveDropdown={setActiveMoreDropdown} />
+            )}
           </div>
         </nav>
         <div className={styles.search_container}>
@@ -129,7 +122,7 @@ const Header = () => {
           <div className={styles.settings_container} ref={settingsRef}>
             <button
               className={styles.toolbar_buttons}
-              onClick={() => toggleDropdown(setActiveSettingDropdown)}
+              onClick={() => setActiveSettingDropdown((prev) => !prev)}
             >
               <img
                 src={Setting}

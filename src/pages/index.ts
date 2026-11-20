@@ -5,6 +5,7 @@ import MagneticFieldPage from "./MagneticFieldPage/MagneticFieldPage";
 import PressurePage from "./PressurePage/PressurePage";
 import MoonPage from "./MoonPage/MoonPage";
 import UVIndexPage from "./UVIndexPage/UVIndexPage";
+import DetailsPage from "./DetailsPage/DetailsPage";
 
 export {
   MainPage,
@@ -14,4 +15,5 @@ export {
   PressurePage,
   MoonPage,
   UVIndexPage,
+  DetailsPage,
 };

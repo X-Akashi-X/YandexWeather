@@ -10,10 +10,10 @@ const ForecastMagneticSection = () => {
 
   return (
     <section className={styles.section_wrapper}>
-      {threeDays.map((data, i) => (
+      {threeDays.map((data) => (
         <MagneticForecastChart
           data={hourlyToMagneticChartItems(data.hours)}
-          title={getDayItemDayLabel(i, data.hours[0].twoWeekHourlyWeekday)}
+          title={getDayItemDayLabel(data.hours[0].twoWeekHourlyWeekday)}
           subTitle={data.hours[0].twoWeekHourlyDate}
           key={data.date}
         />

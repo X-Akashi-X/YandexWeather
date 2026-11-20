@@ -45,7 +45,7 @@ const UVIndexDays = ({ activeDateKey, setActive }: UVIndexStateActive) => {
                   day: "numeric",
                   month: "long",
                 },
-                fallback: getDayItemDayLabel(i, formatedDate),
+                fallback: getDayItemDayLabel(formatedDate),
               })}
             </p>
           </SwiperSlide>
