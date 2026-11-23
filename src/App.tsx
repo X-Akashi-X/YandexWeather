@@ -11,9 +11,13 @@ import CityLayout from "./layout/CityLayout";
 import { useScrollToTop } from "@hooks/useScrollToTop";
 import {
   AllergiesPage,
+  DetailsPage,
   MagneticFieldPage,
   MainPage,
+  MoonPage,
+  PressurePage,
   SourcesPage,
+  UVIndexPage,
 } from "./pages";
 
 function App() {
@@ -31,6 +35,10 @@ function App() {
             <Route path="sources" element={<SourcesPage />} />
             <Route path="allergies" element={<AllergiesPage />} />
             <Route path="magnetic-field" element={<MagneticFieldPage />} />
+            <Route path="pressure" element={<PressurePage />} />
+            <Route path="moon" element={<MoonPage />} />
+            <Route path="uv-index" element={<UVIndexPage />} />
+            <Route path="details/:period" element={<DetailsPage />} />
           </Route>
         </Routes>
       </main>

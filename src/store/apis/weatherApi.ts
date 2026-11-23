@@ -24,6 +24,8 @@ const FORECAST_DAILY_FIELDS = [
   "sunset",
   "wind_speed_10m_mean",
   "wind_gusts_10m_mean",
+  "moonset",
+  "moonrise",
 ].join(",");
 
 const FORECAST_HOURLY_FIELDS = [
@@ -35,6 +37,7 @@ const FORECAST_HOURLY_FIELDS = [
   "wind_direction_10m",
   "relative_humidity_2m",
   "surface_pressure",
+  "uv_index",
 ].join(",");
 
 const FORECAST_CURRENT_FIELDS = [
@@ -69,7 +72,13 @@ const AIR_QUALITY_HOURLY_FIELDS = [
   "ragweed_pollen",
 ].join(",");
 
-const ARCHIVE_DAILY_FIELDS = ["temperature_2m_mean", "weather_code"].join(",");
+const ARCHIVE_DAILY_FIELDS = [
+  "temperature_2m_mean",
+  "weather_code",
+  "moon_phase",
+  "moonset",
+  "moonrise",
+].join(",");
 
 export const weatherApi = createApi({
   reducerPath: "weatherApi",
@@ -81,8 +90,9 @@ export const weatherApi = createApi({
         params: {
           latitude: lat,
           longitude: lon,
+          timezone: "auto",
           past_days: 1,
-          forecast_days: 14,
+          forecast_days: 15,
           wind_speed_unit: "ms",
           daily: FORECAST_DAILY_FIELDS,
           hourly: FORECAST_HOURLY_FIELDS,
@@ -96,6 +106,7 @@ export const weatherApi = createApi({
         params: {
           latitude: lat,
           longitude: lon,
+          timezone: "auto",
           current: AIR_QUALITY_CURRENT_FIELDS,
           hourly: AIR_QUALITY_HOURLY_FIELDS,
           forecast_days: 7,
@@ -108,7 +119,8 @@ export const weatherApi = createApi({
         params: {
           latitude: lat,
           longitude: lon,
-          start_date: "2023-01-01",
+          timezone: "auto",
+          start_date: "2025-01-01",
           end_date: "2025-12-31",
           daily: ARCHIVE_DAILY_FIELDS,
         },

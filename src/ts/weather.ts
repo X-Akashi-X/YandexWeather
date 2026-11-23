@@ -1,6 +1,8 @@
+import { DETAILS_PERIOD } from "@constants/components/details";
 import type {
   defaultCategoryType,
   getMoonPhase,
+  getUVCategory,
 } from "@utils/categories/categories";
 
 type DefaultCategory = {
@@ -14,6 +16,18 @@ export type DefaultCategoryPollen = DefaultCategory & {
   maxAllergicsCount: number;
   colorAllergies: string;
   imgAllergies: { img: string; y: string; x: string };
+};
+
+export type DefaultCategoryUV = DefaultCategory & {
+  advancedText: string;
+  imgUV: string;
+  bgGradient: string;
+  attributeImgs: string[];
+};
+
+export type DetailedForecastPeriod = {
+  dataPeriod: AdvancedDayItem[];
+  periodTitle: string;
 };
 
 export type PeriodData = {
@@ -42,7 +56,7 @@ export type AdvancedDayItem = {
   advancedDateKey: string;
   advancedDate: string;
   advancedWeekday: string;
-  advancedWeekend: number;
+  advancedWeekdayCode: number;
   morning: PeriodAverages;
   day: PeriodAverages;
   evening: PeriodAverages;
@@ -61,6 +75,7 @@ export type AdvancedDayItem = {
 };
 
 export type AdvancedWeather = {
+  twoWeeks: AdvancedDayItem[];
   tenDays: AdvancedDayItem[];
   oneDay: AdvancedDayItem;
 };
@@ -71,3 +86,82 @@ export type DayGroups = {
   evening: PeriodData[];
   night: PeriodData[];
 };
+
+export type TwoWeekHourlyItem = {
+  twoWeekHourlyDate: string;
+  twoWeekHourlyWeekday: string;
+  twoWeekHourlyTime: string;
+  twoWeekHourlyMagnetic: number;
+  isPast: boolean;
+  twoWeekHourlyUV: number;
+  twoWeekHourlyUVCategory: ReturnType<typeof getUVCategory>;
+  twoWeekHourlyPressure: number;
+};
+
+export type TwoWeekDayData = {
+  formatedDate: string;
+  date: number;
+  twoWeekUV: number;
+  twoWeekUVCategory: ReturnType<typeof getUVCategory>;
+  dateKey: string;
+  hours: TwoWeekHourlyItem[];
+  fullHours: TwoWeekHourlyItem[];
+  dayHours: TwoWeekHourlyItem[];
+  isToday: boolean;
+};
+
+export type TenDaysItem = {
+  tenDaysDateKey: string;
+  tenDaysDate: number;
+  tenDaysWeekday: string;
+  tenDaysWeekend: number;
+  tenDaysMaxTemperature: string;
+  tenDaysMinTemperature: string;
+  tenDaysWeatherEffect: string;
+  tenDaysWeatherInfo: string;
+  tenDaysMagneticField: number;
+};
+
+export type MonthlyDailyDataDetails = {
+  visibility: string;
+  age: string;
+  moonrise: string;
+  moonset: string;
+};
+
+export type MonthlyDailyDataDays = {
+  day: number;
+  monthShort: string;
+  monthLong: string;
+  moonPhase: ReturnType<typeof getMoonPhase>;
+  formattedDate: string;
+  formattedWeekend: string;
+  details: MonthlyDailyDataDetails;
+  isToday: boolean;
+  isWeekend: boolean;
+};
+
+export type MonthlyMoonPhaseGroup = {
+  firstDay: number;
+  lastDay: number;
+  monthShort: string;
+  monthLong: string;
+  formattedDate: string;
+  moonPhase: ReturnType<typeof getMoonPhase>;
+  isToday: boolean;
+};
+
+export type MonthlyDailyData = {
+  monthly: string;
+  monthlyIndex: number;
+  days: MonthlyDailyDataDays[];
+  moonOffsetDay: number;
+  isCurrentMonth: boolean;
+  monthlyPhases: MonthlyMoonPhaseGroup[];
+};
+
+export type DetailsPeriod = (typeof DETAILS_PERIOD)[number];
+
+export const isDetailsPeriod = (
+  value: string | undefined,
+): value is DetailsPeriod => DETAILS_PERIOD.some((period) => period === value);

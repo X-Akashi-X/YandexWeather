@@ -8,6 +8,7 @@ import { INDEXOF_NOT_FOUND } from "@constants/utils";
 import {
   DEFAULT_CATEGORY,
   DEFAULT_PERIOD_AVERAGES,
+  DEFAULT_TWO_WEEK_HOURLY,
   DEFAULT_YESTERDAY,
 } from "@constants/weather";
 import type { ApiForecast } from "@ts/api";
@@ -25,6 +26,13 @@ import {
   shouldShowPlus,
 } from "@utils/formatters";
 
+/**
+ * Retrieves the temperature from exactly 24 hours ago (yesterday at the current hour).
+ * Falls back to `DEFAULT_YESTERDAY` if hourly forecast data or the target timestamp is missing.
+ *
+ * @param dataForecast - The raw forecast data returned from the weather API.
+ * @returns An object containing the formatted temperature string for yesterday's current hour.
+ */
 export const yesterdayData = (dataForecast: ApiForecast) => {
   if (!dataForecast.hourly) return DEFAULT_YESTERDAY;
 
@@ -50,6 +58,144 @@ export const yesterdayData = (dataForecast: ApiForecast) => {
   };
 };
 
+/**
+ * Processes hourly forecast data into structured 3-day, 6-day, 10-day, and 14-day intervals.
+ * Calculates pressure variations (magnetic field), UV categories, and groups hours into thinned, full, and daytime slices.
+ * Falls back to `DEFAULT_TWO_WEEK_HOURLY` if hourly timestamps are missing.
+ *
+ * @param dataForecast - The raw forecast data returned from the weather API.
+ * @returns An object containing sliced forecast arrays for 3, 6, 10, and 14 days.
+ */
+export const twoWeekHourlyData = (dataForecast: ApiForecast) => {
+  const groupedDays: Record<string, number[]> = {};
+  const now = new Date().toLocaleDateString("sv-SE");
+
+  if (!dataForecast.hourly.time) return DEFAULT_TWO_WEEK_HOURLY;
+
+  dataForecast.hourly.time.forEach((t, i) => {
+    const dataKey = t.split("T")[0];
+
+    if (!groupedDays[dataKey]) {
+      groupedDays[dataKey] = [];
+    }
+
+    groupedDays[dataKey].push(i);
+  });
+
+  const thinnedDays = Object.entries(groupedDays).map(([date, hourIndex]) => {
+    const thinnedHours = hourIndex.filter((_, idx) => idx % 3 === 0);
+    const dayHours = hourIndex.slice(9, 20);
+
+    return {
+      date,
+      hourIndex: thinnedHours,
+      fullHourIndex: hourIndex,
+      dayHoursIndex: dayHours,
+    };
+  });
+
+  /**
+   * Formats hourly metrics for a specific day and computes pressure deltas compared to the previous day.
+   *
+   * @param date - The ISO date string (YYYY-MM-DD) for the target day.
+   * @param hours - Array of hourly indices to extract from the forecast response.
+   * @param prevHours - Array of hourly indices from the previous day used to compute pressure changes.
+   * @returns An array of formatted hourly weather objects with UV, pressure, and past-time status.
+   */
+  const getHoursData = (date: string, hours: number[], prevHours: number[]) => {
+    return hours.map((hour, hourPosition) => {
+      const currentMagnetic = Math.floor(
+        dataForecast.hourly.surface_pressure[hour],
+      );
+
+      const currentTime = dataForecast.hourly.time[hour];
+
+      let magnetic = 0;
+
+      const prevHour = prevHours?.[hourPosition];
+
+      if (prevHours !== undefined) {
+        const previousMagnetic = Math.floor(
+          dataForecast.hourly.surface_pressure[prevHour],
+        );
+
+        magnetic = Math.abs(currentMagnetic - previousMagnetic);
+      }
+
+      return {
+        twoWeekHourlyDate: new Date(date).toLocaleDateString("ru-RU", {
+          day: "numeric",
+          month: "long",
+        }),
+        twoWeekHourlyWeekday: new Date(date).toLocaleDateString("ru-RU", {
+          weekday: "long",
+        }),
+        twoWeekHourlyTime: currentTime.split("T")[1],
+        twoWeekHourlyMagnetic: magnetic,
+        twoWeekHourlyPressure: Math.floor(
+          dataForecast.hourly.surface_pressure[hour] * HPA_TO_MMHG,
+        ),
+        twoWeekHourlyUV: Math.floor(dataForecast.hourly.uv_index[hour]),
+        twoWeekHourlyUVCategory: getUVCategory(
+          Math.floor(dataForecast.hourly.uv_index[hour]),
+        ),
+        isPast: new Date(currentTime) < new Date(),
+      };
+    });
+  };
+
+  const groupedDaysData = thinnedDays.map((day, dayIndex) => {
+    const previousDay = thinnedDays[dayIndex - 1];
+
+    return {
+      hours: getHoursData(day.date, day.hourIndex, previousDay?.hourIndex),
+      fullHours: getHoursData(
+        day.date,
+        day.fullHourIndex,
+        previousDay?.fullHourIndex,
+      ),
+      dayHours: getHoursData(
+        day.date,
+        day.dayHoursIndex,
+        previousDay?.dayHoursIndex,
+      ),
+    };
+  });
+
+  const finalDaysData = groupedDaysData.slice(1).map((day, i) => ({
+    formatedDate: new Date(thinnedDays[i + 1].date).toLocaleDateString(
+      "ru-RU",
+      {
+        weekday: "short",
+        day: "numeric",
+      },
+    ),
+    dateKey: thinnedDays[i + 1].date,
+    date: new Date(thinnedDays[i + 1].date).getDate(),
+    twoWeekUV: Math.floor(dataForecast.daily.uv_index_max[i + 1]),
+    twoWeekUVCategory: getUVCategory(
+      Math.floor(dataForecast.daily.uv_index_max[i + 1]),
+    ),
+    hours: day.hours,
+    fullHours: day.fullHours,
+    dayHours: day.dayHours,
+    isToday: thinnedDays[i + 1].date === now,
+  }));
+
+  const threeDays = finalDaysData.slice(0, 3);
+  const sixDays = finalDaysData.slice(0, 6);
+  const tenDays = finalDaysData.slice(0, 10);
+  const twoWeeks = finalDaysData.slice(0, 14);
+
+  return { threeDays, sixDays, tenDays, twoWeeks };
+};
+
+/**
+ * Extracts hourly forecast entries starting from the current hour through the end of tomorrow.
+ *
+ * @param dataForecast - The raw forecast data returned from the weather API.
+ * @returns An array of formatted timeline items containing time, temperature, and weather condition info.
+ */
 export const timeLineData = (dataForecast: ApiForecast) => {
   const now = new Date();
   const current = new Date(now);
@@ -81,6 +227,13 @@ export const timeLineData = (dataForecast: ApiForecast) => {
     }));
 };
 
+/**
+ * Groups hourly forecast data into daily time-of-day periods (morning, day, evening, night)
+ * and enriches each day with daily astronomical, geomagnetic, and average weather metrics.
+ *
+ * @param dataForecast - The raw forecast data returned from the weather API.
+ * @returns An object containing formatted daily forecasts for 10 days (`tenDays`) and the current/first day (`oneDay`).
+ */
 export const advancedDaysData = (dataForecast: ApiForecast) => {
   const groupedDays: Record<string, DayGroups> = {};
 
@@ -126,6 +279,13 @@ export const advancedDaysData = (dataForecast: ApiForecast) => {
 
   const datesKeys = Object.keys(groupedDays);
 
+  /**
+   * Computes averaged weather metrics (temperature, wind, humidity, pressure, and dominant condition)
+   * for a specific time-of-day slice. Falls back to `DEFAULT_PERIOD_AVERAGES` if the slice is empty.
+   *
+   * @param periodArr - Array of hourly weather records belonging to a single day period.
+   * @returns An object with formatted average metrics and weather descriptions for the period.
+   */
   const averageData = (periodArr: PeriodData[]) => {
     if (!periodArr.length) return DEFAULT_PERIOD_AVERAGES;
 
@@ -171,6 +331,14 @@ export const advancedDaysData = (dataForecast: ApiForecast) => {
     };
   };
 
+  /**
+   * Safely looks up a daily metric value by matching the target ISO date string.
+   *
+   * @param dailySource - The daily forecast object containing time and metric arrays.
+   * @param arrKey - The property key of the target metric array.
+   * @param targetDate - The ISO date string (YYYY-MM-DD) to search for.
+   * @returns The matched daily value, or `"-"` if the date or metric array is unavailable.
+   */
   const getDailyData = (
     dailySource: {
       time: string[];
@@ -184,6 +352,12 @@ export const advancedDaysData = (dataForecast: ApiForecast) => {
     return index === INDEXOF_NOT_FOUND ? "-" : dailySource[arrKey][index];
   };
 
+  /**
+   * Formats total daylight duration for a target date into a localized hours and minutes string.
+   *
+   * @param targetDate - The ISO date string (YYYY-MM-DD) to look up.
+   * @returns Formatted daylight duration (e.g., `"10 ч 25 мин"`), or `"-"` if not found.
+   */
   const getSunDay = (targetDate: string) => {
     if (!dataForecast.daily) return "-";
 
@@ -202,6 +376,13 @@ export const advancedDaysData = (dataForecast: ApiForecast) => {
     return "-";
   };
 
+  /**
+   * Calculates the geomagnetic fluctuation indicator based on max atmospheric pressure difference
+   * between the target date and the following day.
+   *
+   * @param targetDate - The ISO date string (YYYY-MM-DD) to evaluate.
+   * @returns The absolute pressure delta in mmHg, or `0` if daily data is missing.
+   */
   const getAvgMagnetic = (targetDate: string) => {
     if (!dataForecast.daily) return 0;
 
@@ -258,7 +439,7 @@ export const advancedDaysData = (dataForecast: ApiForecast) => {
       advancedWeekday: new Date(date).toLocaleDateString("ru-RU", {
         weekday: "long",
       }),
-      advancedWeekend: new Date(date).getDay(),
+      advancedWeekdayCode: new Date(date).getDay(),
       morning: averageData(dayData.morning),
       day: averageData(dayData.day),
       evening: averageData(dayData.evening),
@@ -289,8 +470,9 @@ export const advancedDaysData = (dataForecast: ApiForecast) => {
     };
   });
 
+  const twoWeeks = forecast.slice(1, 15);
   const tenDays = forecast.slice(1, 11);
-  const oneDay = forecast[0];
+  const oneDay = forecast[1];
 
-  return { tenDays, oneDay };
+  return { twoWeeks, tenDays, oneDay };
 };

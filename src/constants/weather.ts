@@ -1,4 +1,8 @@
-import type { DefaultCategoryPollen } from "@ts/weather";
+import type {
+  DefaultCategoryPollen,
+  DefaultCategoryUV,
+  TwoWeekDayData,
+} from "@ts/weather";
 
 export const DEFAULT_CATEGORY = {
   fill: 0,
@@ -16,6 +20,14 @@ export const DEFAULT_CATEGORY_POLLEN: DefaultCategoryPollen = {
     x: "",
     y: "",
   },
+};
+
+export const DEFAULT_CATEGORY_UV: DefaultCategoryUV = {
+  ...DEFAULT_CATEGORY,
+  advancedText: "",
+  imgUV: "",
+  bgGradient: "",
+  attributeImgs: [],
 };
 
 export const DEFAULT_MOON_PHASE = { text: "данные отсутствуют", icon: "-" };
@@ -41,14 +53,14 @@ export const DEFAULT_ONE_DAY = {
   advancedDateKey: "-",
   advancedDate: "-",
   advancedWeekday: "-",
-  advancedWeekend: 0,
+  advancedWeekdayCode: 0,
   morning: DEFAULT_PERIOD_AVERAGES,
   day: DEFAULT_PERIOD_AVERAGES,
   evening: DEFAULT_PERIOD_AVERAGES,
   night: DEFAULT_PERIOD_AVERAGES,
   advancedAvgWaterTemp: "",
   advancedAvgUV: 0,
-  advancedUVCategory: DEFAULT_CATEGORY,
+  advancedUVCategory: DEFAULT_CATEGORY_UV,
   advancedAvgHumidity: "-",
   advancedAvgPressure: "-",
   advancedMagnteticField: 0,
@@ -75,10 +87,11 @@ export const DEFAULT_CURRENT_DAY = {
   currentPollenCategory: DEFAULT_CATEGORY_POLLEN,
   currentAllergies: DEFAULT_ALLERGIES,
   currentPressureCategory: DEFAULT_CATEGORY,
-  currentUVCategory: DEFAULT_CATEGORY,
+  currentUVCategory: DEFAULT_CATEGORY_UV,
 };
 
 export const DEFAULT_TODAY = {
+  todayDate: "",
   todayMinTemperature: "",
   todayMaxTemperature: "",
   todayMinMaxWindSpeed: "",
@@ -94,10 +107,27 @@ export const DEFAULT_TODAY = {
   todayMagneticField: 0,
   todayMagneticFieldCategory: DEFAULT_CATEGORY,
   todayMoonPhase: DEFAULT_MOON_PHASE,
+  todayPressure: 0,
+  todayMoonrise: "",
+  todayMoonset: "",
+  todayMoonVisibility: "",
+  todayMoonAge: "",
 };
 
 export const DEFAULT_YESTERDAY = {
   yesterdayCurrentTemp: "",
+};
+
+export const DEFAULT_TWO_WEEK_HOURLY: {
+  threeDays: TwoWeekDayData[];
+  sixDays: TwoWeekDayData[];
+  tenDays: TwoWeekDayData[];
+  twoWeeks: TwoWeekDayData[];
+} = {
+  threeDays: [],
+  sixDays: [],
+  tenDays: [],
+  twoWeeks: [],
 };
 
 export const DEFAULT_WEEK = {
@@ -129,6 +159,7 @@ export const DEFAULT_TOMORROW = {
   tomorrowWeatherEffect: "",
   tomorrowWeatherInfo: "",
   tomorrowWindCategory: "",
+  tomorrowPressure: 0,
 };
 
 export const MONTH_NAMES = [
@@ -168,3 +199,5 @@ export const ALLERGIES: Record<string, string> = {
   olive: "олива",
   ragweed: "амброзия",
 };
+
+export const SHORT_WEEKDAYS = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];

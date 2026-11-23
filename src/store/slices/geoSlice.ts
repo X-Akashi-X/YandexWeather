@@ -1,6 +1,14 @@
 import { cities } from "@configs/cities";
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Resolves the initial city configuration based on the first segment of `window.location.pathname`.
+ *
+ * Falls back to `"minsk"` if the URL segment does not match any city ID in `@configs/cities`.
+ *
+ * @returns The matched or fallback city configuration object.
+ * @throws {Error} If the fallback city (`"minsk"`) is missing from the `cities` configuration.
+ */
 const getInitialCity = () => {
   const pathParts = window.location.pathname.split("/").filter(Boolean);
   const cityId = pathParts[0];

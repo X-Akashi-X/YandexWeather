@@ -2,11 +2,23 @@ import type {
   defaultCategoryType,
   getMoonPhase,
 } from "@utils/categories/categories";
-import type { PeriodAverages } from "./weather";
+import type {
+  AdvancedDayItem,
+  DetailedForecastPeriod,
+  MonthlyDailyData,
+  MonthlyMoonPhaseGroup,
+  PeriodAverages,
+  TwoWeekDayData,
+} from "./weather";
 import type { Dispatch, SetStateAction } from "react";
 {
   /*DetailedForecast*/
 }
+export type DetailedForecastProps = {
+  data: AdvancedDayItem[] | DetailedForecastPeriod;
+  isTo?: boolean;
+};
+
 type TimeOfDayItems = {
   timeOfDay: string;
   temp: string;
@@ -184,10 +196,24 @@ export type FAQItemData = {
   id?: string;
 };
 
+export type FAQTodayPressureItems = {
+  todayPressure: number;
+};
+export type FAQTomorrowPressureItems = {
+  tomorrowPressure: number;
+};
+
 export type FAQItemProps = FAQItemData & {
   activeItem: number | null;
   i: number;
   toggle: (i: number) => void;
+};
+export type FAQMoonPhasesItem = {
+  newMoon: MonthlyMoonPhaseGroup;
+  waxingMoon: MonthlyMoonPhaseGroup;
+  fullMoon: MonthlyMoonPhaseGroup;
+  waningMoon: MonthlyMoonPhaseGroup;
+  currentMonth: MonthlyDailyData;
 };
 {
   /*SettingsDropdown*/
@@ -214,9 +240,69 @@ export type DataItems = {
   forecastText: string;
 };
 {
-  /*MainInfoAllergiesSection*/
+  /*AllergiesGroups*/
 }
 export type AllergiesStateActive = {
   active: { name: string; value: number } | null;
   setActive?: Dispatch<SetStateAction<{ name: string; value: number } | null>>;
+};
+{
+  /*MagneticForecastChart*/
+}
+
+export type MagneticChartItem = {
+  label: string | number;
+  value: number;
+  isPast?: boolean;
+};
+
+export type MagneticForecastChartProps = {
+  data: MagneticChartItem[];
+  title: string;
+  subTitle?: string;
+};
+{
+  /*PressureDays*/
+}
+export type PressureStateActive = {
+  active: string | null;
+  setActive?: Dispatch<SetStateAction<string | null>>;
+};
+export type PressureChartItem = {
+  label: string;
+  value: number;
+};
+{
+  /*MoonDetails*/
+}
+export type DefaultMoonDetailsItems = {
+  moonrise: string;
+  moonset: string;
+  visibility: string;
+  age: string;
+};
+{
+  /*MoonCalendar*/
+}
+export type MoonCalendarStateActive = {
+  month: MonthlyDailyData;
+  activeDay: number;
+  setSelectedDay: (day: number) => void;
+};
+{
+  /*MoonSelectedInfo*/
+}
+export type MoonSelectedInfoItems = {
+  moonPhase: ReturnType<typeof getMoonPhase>;
+  formattedDate: string;
+  formattedWeekend: string;
+  details: DefaultMoonDetailsItems;
+};
+{
+  /*UVIndexSection*/
+}
+export type UVIndexStateActive = {
+  active?: TwoWeekDayData | null;
+  setActive?: Dispatch<SetStateAction<string | null>>;
+  activeDateKey?: string | null;
 };

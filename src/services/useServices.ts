@@ -10,12 +10,16 @@ import {
   advancedDaysData,
   yesterdayData,
   monthlyData,
+  twoWeekHourlyData,
+  twoWeeksData,
+  monthlyDailyData,
 } from "./mappers/weatherMappers";
-import type { AdvancedWeather } from "@ts/weather";
+import type { AdvancedWeather, MonthlyDailyData } from "@ts/weather";
 import {
   DEFAULT_CURRENT_DAY,
   DEFAULT_ONE_DAY,
   DEFAULT_TODAY,
+  DEFAULT_TWO_WEEK_HOURLY,
   DEFAULT_TOMORROW,
   DEFAULT_WEEK,
   DEFAULT_WEEKEND,
@@ -37,9 +41,15 @@ const useServices = () => {
   const { data: dataArhive } = useGetArchiveQuery({ lat, lon });
 
   const advancedWeather = useMemo<AdvancedWeather>(() => {
-    if (!dataForecast) return { tenDays: [], oneDay: DEFAULT_ONE_DAY };
+    if (!dataForecast)
+      return { twoWeeks: [], tenDays: [], oneDay: DEFAULT_ONE_DAY };
     return advancedDaysData(dataForecast);
   }, [dataForecast]);
+
+  const monthlyDaily = useMemo<MonthlyDailyData[]>(
+    () => monthlyDailyData(lat, lon),
+    [lat, lon],
+  );
 
   return useMemo(() => {
     const isForecastAndAir = dataForecast && dataAirQuality;
@@ -64,10 +74,16 @@ const useServices = () => {
       getTenDaysData: dataForecast ? tenDaysData(dataForecast) : [],
       getMontlyData: dataArhive ? monthlyData(dataArhive) : [],
       getTimeLineData: dataForecast ? timeLineData(dataForecast) : [],
+      getAdvancedTwoWeeksData: advancedWeather.twoWeeks,
       getAdvancedTenDaysData: advancedWeather.tenDays,
       getAdvancedOneDayData: advancedWeather.oneDay,
+      getTwoWeekHourlyData: dataForecast
+        ? twoWeekHourlyData(dataForecast)
+        : DEFAULT_TWO_WEEK_HOURLY,
+      getTwoWeeksData: dataForecast ? twoWeeksData(dataForecast) : [],
+      getMonthlyDailyData: monthlyDaily,
     };
-  }, [dataForecast, dataAirQuality, dataArhive, advancedWeather]);
+  }, [dataForecast, dataAirQuality, dataArhive, advancedWeather, monthlyDaily]);
 };
 
 export default useServices;

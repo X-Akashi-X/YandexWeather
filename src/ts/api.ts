@@ -24,6 +24,7 @@ type ForecastHourly = {
   wind_direction_10m: number[];
   surface_pressure: number[];
   relative_humidity_2m: number[];
+  uv_index: number[];
 };
 
 type ForecastDaily = {
@@ -32,6 +33,7 @@ type ForecastDaily = {
   moon_phase: number[];
   relative_humidity_2m_max: number[];
   relative_humidity_2m_min: number[];
+  surface_pressure_mean: number[];
   surface_pressure_max: number[];
   surface_pressure_min: number[];
   wind_speed_10m_min: number[];
@@ -48,6 +50,8 @@ type ForecastDaily = {
   sunrise: number[];
   wind_speed_10m_mean: number[];
   wind_gusts_10m_mean: number[];
+  moonset: string[];
+  moonrise: string[];
 };
 
 export type ApiForecast = {
@@ -91,6 +95,9 @@ type ArchiveDaily = {
   time: string[];
   temperature_2m_mean: number[];
   weather_code: number[];
+  moon_phase: number[];
+  moonset: string[];
+  moonrise: string[];
 };
 
 export type ApiArhive = {

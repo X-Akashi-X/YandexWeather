@@ -39,6 +39,16 @@
       "content_images": [
         "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
       ]
+    },
+    {
+      "id": "mostBigDesert",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Самая большая пустыня в мире: где находится, площадь и интересные факты",
+      "description": "kk",
+      "cover_img": "/image/newsForecast/most-big-desert/most-big-desert.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
     }
   ],
   "allergiesNews": [
@@ -98,6 +108,182 @@
       "title": "Всё про аллергию: что и когда начинает цвести в России",
       "description": "kk",
       "cover_img": "/image/newsAllergies/allergies.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    }
+  ],
+  "magneticNews": [
+    {
+      "id": "whatIsMagnetic",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Что такое магнитные бури? Как они рождаются и могут ли действительно влиять на нашу жизнь?",
+      "description": "kk",
+      "cover_img": "/image/newsMagnetic/whatIsMagnetic.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "influence",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Влияние магнитных бурь на самочувствие",
+      "description": "kk",
+      "cover_img": "/image/newsMagnetic/influence.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "whatIsSolarFlares",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Вспышки на солнце: что это?",
+      "description": "kk",
+      "cover_img": "/image/newsMagnetic/whatIsSolarFlares.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "stormIsComing",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Ожидается магнитная буря уровня G1",
+      "description": "kk",
+      "cover_img": "/image/newsMagnetic/stormIsComing.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "magneticSituation",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Геомагнитная обстановка: магнитосфера возбуждена",
+      "description": "kk",
+      "cover_img": "/image/newsMagnetic/magneticSituation.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "bursts",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Всплески есть, будет буря: геомагнитная обстановка",
+      "description": "kk",
+      "cover_img": "/image/newsMagnetic/bursts.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    }
+  ],
+  "pressureNews": [
+    {
+      "id": "whatIsPressure",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Атмосферное давление: что это такое и как влияет на погоду",
+      "description": "kk",
+      "cover_img": "/image/newsPressure/whatIsPressure.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "ballLightning",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Шаровая молния. Что это за природное явление и самые интересные факты о нем",
+      "description": "kk",
+      "cover_img": "/image/newsPressure/ballLightning.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "normOfPressure",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Какая норма атмосферного давления",
+      "description": "kk",
+      "cover_img": "/image/newsPressure/normOfPressure.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "whatIsPressureSecondNew",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Что такое атмосферное давление и как оно влияет на погоду?",
+      "description": "kk",
+      "cover_img": "/image/newsPressure/whatIsPressureSecondNew.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "lenticularClouds",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Что такое линзовидные облака и почему их принимают за НЛО?",
+      "description": "kk",
+      "cover_img": "/image/newsPressure/lenticularClouds.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    }
+  ],
+  "astronomyNews": [
+    {
+      "id": "cygnus",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Созвездие Лебедь: где находится и как найти на небе",
+      "description": "kk",
+      "cover_img": "/image/newsAstronomy/cygnus.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "pegasus",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Созвездие Пегас: где находится и как найти на небе",
+      "description": "kk",
+      "cover_img": "/image/newsAstronomy/pegasus.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "draco",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Созвездие Дракон: где находится и как найти на небе",
+      "description": "kk",
+      "cover_img": "/image/newsAstronomy/draco.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "cassiopeia",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Созвездие Кассиопея: где находится и как найти на небе",
+      "description": "kk",
+      "cover_img": "/image/newsAstronomy/cassiopeia.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "ursaMajor",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Созвездие Большая Медведица: где находится и как найти на небе",
+      "description": "kk",
+      "cover_img": "/image/newsAstronomy/ursaMajor.jpg",
+      "content_images": [
+        "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
+      ]
+    },
+    {
+      "id": "orion",
+      "date": "2026-10-03T00:00:00Z",
+      "title": "Созвездие Орион: где находится и как найти на небе",
+      "description": "kk",
+      "cover_img": "/image/newsAstronomy/orion.jpg",
       "content_images": [
         "/image/newsForecast/biggest-snowfall/biggest-snowfall-content.jpg"
       ]

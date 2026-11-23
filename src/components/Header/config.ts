@@ -38,24 +38,56 @@ export const navigationItems = [
 ];
 
 export const navLinks = [
-  { link: "/", title: "Главная", id: "Главная" },
+  { link: "/", title: "Главная", id: "mainPage" },
   { link: "/onMonth", title: "На месяц", id: "На месяц" },
   { link: "/onMap", title: "На карте", id: "На карте" },
 ];
 
-export const forecastLinks = [
-  { link: "/", title: "На 10 дней", id: "На 10 дней" },
-  { link: "/", title: "На сегодня", id: "На сегодня" },
-  { link: "/", title: "На завтра", id: "На завтра" },
-  { link: "/", title: "Прогноз на 3 дня", id: "Прогноз на 3 дня" },
-  { link: "/", title: "Прогноз на 5 дней", id: "Прогноз на 5 дней" },
-  { link: "/", title: "Прогноз на 7 дней", id: "Прогноз на 7 дней" },
-  { link: "/", title: "Прогноз на 14 дня", id: "Прогноз на 14 дня" },
-  { link: "/", title: "Прогноз на выходные", id: "Прогноз на выходные" },
-  { link: "/", title: "Активность пыльцы", id: "Активность пыльцы" },
-  { link: "/", title: "Магнитные бури", id: "Магнитные бури" },
-  { link: "/", title: "Фазы луны", id: "Фазы луны" },
-  { link: "/", title: "УФ-индекс", id: "УФ-индекс" },
-  { link: "/", title: "Атмосферное давление", id: "Атмосферное давление" },
-  { link: "/", title: "Статьи о погоде", id: "Статьи о погоде" },
+export const getForecastLinks = (cityUrl: string) => [
+  {
+    link: `${cityUrl}/details/10-day-weather`,
+    title: "На 10 дней",
+    id: "tenDays",
+  },
+  { link: `${cityUrl}/details/today`, title: "На сегодня", id: "today" },
+  { link: `${cityUrl}/details/tomorrow`, title: "На завтра", id: "tomorrow" },
+  {
+    link: `${cityUrl}/details/3-day-weather`,
+    title: "Прогноз на 3 дня",
+    id: "threeDays",
+  },
+  {
+    link: `${cityUrl}/details/5-day-weather`,
+    title: "Прогноз на 5 дней",
+    id: "fiveDays",
+  },
+  {
+    link: `${cityUrl}/details/7-day-weather`,
+    title: "Прогноз на 7 дней",
+    id: "oneWeek",
+  },
+  {
+    link: `${cityUrl}/details/14-day-weather`,
+    title: "Прогноз на 14 дня",
+    id: "twoWeeks",
+  },
+  {
+    link: `${cityUrl}/details/weekend`,
+    title: "Прогноз на выходные",
+    id: "weekend",
+  },
+  { link: `${cityUrl}/allergies`, title: "Активность пыльцы", id: "allergies" },
+  {
+    link: `${cityUrl}/magnetic-field`,
+    title: "Магнитные бури",
+    id: "magneticField",
+  },
+  { link: `${cityUrl}/moon`, title: "Фазы луны", id: "moon" },
+  { link: `${cityUrl}/uv-index`, title: "УФ-индекс", id: "UV" },
+  {
+    link: `${cityUrl}/pressure`,
+    title: "Атмосферное давление",
+    id: "pressure",
+  },
+  { link: "/", title: "Статьи о погоде", id: "news" },
 ];

@@ -8,6 +8,12 @@ import SettingsDropdown from "./components/SettingsDropdown/SettingsDropdown";
 import { navLinks } from "./config";
 import MenuDropdown from "./components/MenuDropdown/MenuDropdown";
 
+/**
+ * Main application header component featuring brand logos, primary navigation links,
+ * an expandable "More/Menu" dropdown, a city search bar, and toolbar action buttons with a settings dropdown.
+ *
+ * @returns The rendered `<header>` JSX element.
+ */
 const Header = () => {
   const [activeMoreDropdown, setActiveMoreDropdown] = useState(false);
   const [activeSettingDropdown, setActiveSettingDropdown] = useState(false);
@@ -15,10 +21,14 @@ const Header = () => {
   const menuRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
 
-  function toggleDropdown(setActive: Dispatch<SetStateAction<boolean>>) {
-    setActive((prev) => !prev);
-  }
-
+  /**
+   * Closes an active dropdown when a mousedown event occurs outside its referenced container element.
+   *
+   * @param e - The native DOM `MouseEvent`.
+   * @param ref - React ref pointing to the dropdown wrapper element.
+   * @param active - Current open state of the dropdown.
+   * @param setActive - React state setter function used to close the dropdown.
+   */
   function handleClickOutside(
     e: MouseEvent,
     ref: RefObject<HTMLDivElement | null>,
@@ -77,7 +87,7 @@ const Header = () => {
           <div ref={menuRef} className={styles.menu_container}>
             <button
               className={styles.button_bg}
-              onClick={() => toggleDropdown(setActiveMoreDropdown)}
+              onClick={() => setActiveMoreDropdown((prev) => !prev)}
             >
               <span className={styles.text_more}>Ещё</span>{" "}
               <span className={styles.text_menu}>Меню</span>{" "}
@@ -87,7 +97,9 @@ const Header = () => {
                 className={activeMoreDropdown ? "rotate180" : ""}
               />
             </button>
-            {activeMoreDropdown && <MenuDropdown />}
+            {activeMoreDropdown && (
+              <MenuDropdown setActiveDropdown={setActiveMoreDropdown} />
+            )}
           </div>
         </nav>
         <div className={styles.search_container}>
@@ -110,7 +122,7 @@ const Header = () => {
           <div className={styles.settings_container} ref={settingsRef}>
             <button
               className={styles.toolbar_buttons}
-              onClick={() => toggleDropdown(setActiveSettingDropdown)}
+              onClick={() => setActiveSettingDropdown((prev) => !prev)}
             >
               <img
                 src={Setting}
