@@ -1,6 +1,6 @@
 import useServices from "@services/useServices";
 import MagneticForecastChart from "../MagneticForecastChart/MagneticForecastChart";
-import styles from "./TenDaysMagnetic.module.scss";
+import styles from "./tenDaysMagnetic.module.scss";
 import { tenDaysToMagneticChartItems } from "@adapters/magneticChartAdapters";
 
 const TenDaysMagnetic = () => {
