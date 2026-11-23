@@ -6,4 +6,5 @@ export type MoonCalendarState = {
 
 export type DetailsState = {
   activeTab: string;
+  activeHourlyData: string | null;
 };

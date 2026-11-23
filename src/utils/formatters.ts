@@ -15,7 +15,11 @@ import {
   TOMORROW,
 } from "@constants/daysCodes";
 import type { isFirstOnMonthDay } from "@ts/utils";
-import type { DetailsPeriod } from "@ts/weather";
+import type {
+  AdvancedDayItem,
+  DetailsPeriod,
+  TwoWeekDayData,
+} from "@ts/weather";
 
 /**
  * Converts a wind direction angle in degrees into a localized cardinal or intercardinal compass label.
@@ -237,55 +241,77 @@ const getWeekendDaysKeys = () => {
 };
 
 /**
- * Base structure for a weather forecast day item containing a date key.
- */
-type ForecastDay = {
-  /** Date key formatted as `YYYY-MM-DD`. */
-  advancedDateKey: string;
-};
-
-/**
- * Filters the weather forecast array by the selected period and generates a display title.
+ * Filters a generic array of weather forecast items by the selected time period
+ * and generates a corresponding localized display title.
  *
- * @typeParam T - Forecast item type extending `ForecastDay`.
- * @param data - Raw array of daily forecast items.
- * @param period - Selected period (`"today"`, `"tomorrow"`, `"weekend"`, or a numeric day count string like `"7"`).
- * @returns An object containing the filtered `dataPeriod` array and localized `periodTitle`.
+ * @typeParam T - The forecast item type (e.g., `AdvancedDayItem` or `TwoWeekDayData`).
+ * @param data - Raw array of daily forecast items to filter.
+ * @param period - Selected forecast period (`"today"`, `"tomorrow"`, `"weekend"`, or a numeric day count string such as `"7"`).
+ * @param getItemDateKey - Selector callback that extracts a `YYYY-MM-DD` date key string from a forecast item.
+ * @returns An object containing the filtered `dataPeriod` array and the localized `periodTitle`.
  */
-export const getDetailsDays = <T extends ForecastDay>(
+export const getDetailsDays = <T>(
   data: T[],
   period: DetailsPeriod,
+  getItemDateKey: (item: T) => string,
 ) => {
   switch (period) {
     case "today": {
-      return { dataPeriod: data.slice(0, 1), periodTitle: "сегодня" };
+      const today = getDateKey(new Date());
+
+      return {
+        dataPeriod: data.filter((day) => getItemDateKey(day) === today),
+        periodTitle: "сегодня",
+      };
     }
 
     case "tomorrow": {
-      return { dataPeriod: data.slice(1, 2), periodTitle: "завтра" };
+      const tomorrow = getDateKey(addDays(new Date(), 1));
+
+      return {
+        dataPeriod: data.filter((day) => getItemDateKey(day) === tomorrow),
+        periodTitle: "завтра",
+      };
     }
 
     case "weekend": {
       const weekendDates = new Set(getWeekendDaysKeys());
 
-      const dataFiltered = data.filter((day) =>
-        weekendDates.has(day.advancedDateKey),
-      );
-
-      return { dataPeriod: dataFiltered, periodTitle: "выходные" };
+      return {
+        dataPeriod: data.filter((day) => weekendDates.has(getItemDateKey(day))),
+        periodTitle: "выходные",
+      };
     }
 
     default: {
       const daysCount = parseInt(period, 10);
 
-      if (!Number.isNaN(daysCount)) {
-        return {
-          dataPeriod: data.slice(0, daysCount),
-          periodTitle: `${daysCount} дней`,
-        };
-      }
-
-      return { dataPeriod: data, periodTitle: "-" };
+      return {
+        dataPeriod: data.slice(0, daysCount),
+        periodTitle: `${daysCount} дней`,
+      };
     }
   }
+};
+
+/**
+ * Extracts the `YYYY-MM-DD` date key from an `AdvancedDayItem` object.
+ * Intended to be used as a `getItemDateKey` selector for {@link getDetailsDays}.
+ *
+ * @param day - The advanced daily forecast item.
+ * @returns The item's `advancedDateKey` string.
+ */
+export const getAdvancedTwoWeeks = (day: AdvancedDayItem) => {
+  return day.advancedDateKey;
+};
+
+/**
+ * Extracts the `YYYY-MM-DD` date key from a `TwoWeekDayData` object.
+ * Intended to be used as a `getItemDateKey` selector for {@link getDetailsDays}.
+ *
+ * @param day - The two-week hourly forecast day item.
+ * @returns The item's `dateKey` string.
+ */
+export const getTwoWeekHourly = (day: TwoWeekDayData) => {
+  return day.dateKey;
 };

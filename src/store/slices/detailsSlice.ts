@@ -3,6 +3,7 @@ import type { DetailsState } from "@ts/slices";
 
 const initialState: DetailsState = {
   activeTab: "public",
+  activeHourlyData: null,
 };
 
 export const detailsSlice = createSlice({
@@ -15,9 +16,15 @@ export const detailsSlice = createSlice({
     ) => {
       state.activeTab = payload;
     },
+    setActiveHourlyData: (
+      state,
+      { payload }: PayloadAction<DetailsState["activeHourlyData"]>,
+    ) => {
+      state.activeHourlyData = payload;
+    },
   },
 });
 
-export const { setActiveTab } = detailsSlice.actions;
+export const { setActiveTab, setActiveHourlyData } = detailsSlice.actions;
 
 export default detailsSlice.reducer;

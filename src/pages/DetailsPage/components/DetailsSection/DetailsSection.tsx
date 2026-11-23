@@ -7,14 +7,15 @@ import { useSelector } from "react-redux";
 import { Navigate, useLocation, useParams } from "react-router";
 import DetailsDateAndTabs from "./components/DetailsDateAndTabs/DetailsDateAndTabs";
 import { isDetailsPeriod } from "@ts/weather";
-import { getDetailsDays } from "@utils/formatters";
+import DetailsRideSection from "./components/DetailsRideSection/DetailsRideSection";
+import { selectVisibleAdvancedDays } from "@store/selectors/detailsSelectors";
 
 /**
  * Displays the detailed weather forecast section for a specific time period.
  *
- * Validates the `period` route parameter, filters two-week forecast data accordingly,
+ * Validates the `period` route parameter, selects filtered two-week forecast data,
  * handles smooth scrolling to a specific day passed via router navigation state,
- * and renders period tabs alongside the forecast list.
+ * and renders either the public forecast list or the ride forecast section based on `activeTab`.
  *
  * Redirects to the home page (`"/"`) if the route `period` parameter is invalid.
  *
@@ -28,11 +29,17 @@ const DetailsSection = () => {
 
   const validPeriod = isDetailsPeriod(period) ? period : null;
 
-  const visibleDays = useMemo(() => {
-    if (!validPeriod) return null;
+  const selectorParams = useMemo(
+    () => ({
+      data: getAdvancedTwoWeeksData,
+      period: validPeriod,
+    }),
+    [getAdvancedTwoWeeksData, validPeriod],
+  );
 
-    return getDetailsDays(getAdvancedTwoWeeksData, validPeriod);
-  }, [getAdvancedTwoWeeksData, validPeriod]);
+  const visibleAdvancedDays = useSelector((state: RootState) =>
+    selectVisibleAdvancedDays(state, selectorParams),
+  );
 
   const navigationState = location.state as { scrollToDay?: string | null };
 
@@ -41,7 +48,7 @@ const DetailsSection = () => {
   useEffect(() => {
     if (!scrollToDay) return;
 
-    const targetExists = visibleDays?.dataPeriod.some(
+    const targetExists = visibleAdvancedDays?.dataPeriod.some(
       (day) => day.advancedDateKey === scrollToDay,
     );
 
@@ -54,7 +61,7 @@ const DetailsSection = () => {
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [location.key, scrollToDay, visibleDays]);
+  }, [location.key, scrollToDay, visibleAdvancedDays]);
 
   //404 написать
   if (!validPeriod) {
@@ -63,15 +70,11 @@ const DetailsSection = () => {
 
   return (
     <section className={styles.section_wrapper}>
-      {visibleDays && (
-        <DetailsDateAndTabs
-          activeTab={activeTab}
-          periodTitle={visibleDays.periodTitle}
-        />
+      <DetailsDateAndTabs activeTab={activeTab} validPeriod={validPeriod} />
+      {activeTab === "public" && visibleAdvancedDays && (
+        <DetailedForecast data={visibleAdvancedDays} />
       )}
-      {activeTab === "public" && visibleDays && (
-        <DetailedForecast data={visibleDays} />
-      )}
+      {activeTab === "ride" && <DetailsRideSection />}
     </section>
   );
 };
