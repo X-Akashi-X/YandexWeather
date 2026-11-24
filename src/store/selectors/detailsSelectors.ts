@@ -73,3 +73,12 @@ export const selectActiveHourlyDay = createSelector(
     return days.find((day) => day.dateKey === activeHourlyData) ?? days[0];
   },
 );
+
+/**
+ * Memoized selector that retrieves the full data object for the currently active day within the active visibleHourlyDays.
+ */
+export const selectActiveDayData = createSelector(
+  [selectVisibleHourlyDays, selectActiveHourlyDay],
+  (activePeriod, activeDay) =>
+    activePeriod?.dataPeriod.find((d) => d === activeDay),
+);

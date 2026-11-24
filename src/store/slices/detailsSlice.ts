@@ -2,7 +2,7 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { DetailsState } from "@ts/slices";
 
 const initialState: DetailsState = {
-  activeTab: "public",
+  activeTab: "ride",
   activeHourlyData: null,
 };
 
