@@ -2,6 +2,7 @@ import { DETAILS_PERIOD } from "@constants/components/details";
 import type {
   defaultCategoryType,
   getMoonPhase,
+  getRoadCategory,
   getUVCategory,
 } from "@utils/categories/categories";
 
@@ -96,6 +97,10 @@ export type TwoWeekHourlyItem = {
   twoWeekHourlyUV: number;
   twoWeekHourlyUVCategory: ReturnType<typeof getUVCategory>;
   twoWeekHourlyPressure: number;
+  twoWeekHourlyTemperature: string;
+  twoWeekHourlyApparentTemperature: string;
+  twoWeekHourlyWeatherEffect: string;
+  twoWeekHourlyRoadCategory: ReturnType<typeof getRoadCategory>;
 };
 
 export type TwoWeekDayData = {

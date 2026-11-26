@@ -8,3 +8,5 @@ export const DETAILS_PERIOD = [
   "tomorrow",
   "weekend",
 ] as const;
+
+export const DETAILS_TW_CHART_STEP = 93;

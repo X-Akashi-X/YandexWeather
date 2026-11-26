@@ -38,6 +38,7 @@ const FORECAST_HOURLY_FIELDS = [
   "relative_humidity_2m",
   "surface_pressure",
   "uv_index",
+  "precipitation",
 ].join(",");
 
 const FORECAST_CURRENT_FIELDS = [

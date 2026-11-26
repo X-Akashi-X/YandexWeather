@@ -1,7 +1,33 @@
+import type { TwoWeekDayData } from "@ts/weather";
 import styles from "./detailsTimeLineTemperature.module.scss";
 
-const DetailsTimeLineTemperature = () => {
-  return <div className={styles.main_wrapper}></div>;
+const DetailsTimeLineTemperature = ({
+  activeDay,
+}: {
+  activeDay: TwoWeekDayData;
+}) => {
+  return (
+    <div className={styles.main_wrapper}>
+      {activeDay.fullHours.map(
+        ({
+          twoWeekHourlyWeatherEffect,
+          twoWeekHourlyTemperature,
+          twoWeekHourlyApparentTemperature,
+          twoWeekHourlyTime,
+        }) => (
+          <div className={styles.item_wrapper} key={twoWeekHourlyTime}>
+            <div className={styles.effect_wrapper}>
+              <img src={twoWeekHourlyWeatherEffect} alt="" />
+              <p>{twoWeekHourlyTemperature}°</p>
+            </div>
+            <p className={styles.apparent}>
+              {twoWeekHourlyApparentTemperature}°
+            </p>
+          </div>
+        ),
+      )}
+    </div>
+  );
 };
 
 export default DetailsTimeLineTemperature;

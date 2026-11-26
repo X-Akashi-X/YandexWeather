@@ -3,39 +3,37 @@
   border-radius: $default-radius;
   background-color: $white-bg;
   .charts_wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
     overflow: hidden;
     cursor: pointer;
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-      // тонкая линия по центру тайла
-        linear-gradient(
-          to right,
-          transparent calc(50% - 0.5px),
-          rgba(var(--line), 0.6) calc(50% - 0.5px),
-          rgba(var(--line), 0.6) calc(50% + 0.5px),
-          transparent calc(50% + 0.5px)
-        ),
-        // мягкое свечение вокруг неё
-        linear-gradient(
-            to right,
-            transparent calc(50% - 7px),
-            rgba(var(--line), 0.14) 50%,
-            transparent calc(50% + 7px)
-          );
-      background-size: var(--col) 100%;
-      background-repeat: repeat-x;
-      background-position: calc(var(--col) / 2) 0; // линия ровно на границе колонок}
+    .slide {
+      position: relative;
+      isolation: isolate;
+      &::before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: url("@assets/icons/detailsPage/blueLine.svg");
+        background-size: 93px 100%;
+        background-repeat: repeat;
+        background-position: 93px;
+      }
+      > * {
+        position: relative;
+        z-index: 1;
+      }
     }
     :global(.swiper-wrapper) {
       max-width: fit-content;
+    }
+    :global(.swiper-slide) {
+      flex-direction: column;
+      gap: 28px;
     }
   }
 }

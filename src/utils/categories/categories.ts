@@ -234,6 +234,14 @@ export function getMagneticFieldCategory(category: number) {
   return { fill: 1, color: "#c30101", text: "шторм" };
 }
 
+export function getRoadCategory(precipitation: number, temperature: number) {
+  if (precipitation >= 0.1)
+    return temperature <= 0
+      ? { text: "гололед", fill: "rgba(255, 122, 122, 1)" }
+      : { text: "мокро", fill: "rgba(254, 235, 137, 1)" };
+  return { text: "сухо", fill: "rgba(162, 235, 136, 1)" };
+}
+
 /**
  * Returns a default empty category object used as a fallback placeholder.
  *

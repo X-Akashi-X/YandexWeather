@@ -25,6 +25,7 @@ type ForecastHourly = {
   surface_pressure: number[];
   relative_humidity_2m: number[];
   uv_index: number[];
+  precipitation: number[];
 };
 
 type ForecastDaily = {

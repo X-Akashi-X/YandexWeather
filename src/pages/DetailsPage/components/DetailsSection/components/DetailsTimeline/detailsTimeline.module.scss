@@ -1,8 +1,9 @@
 .main_wrapper {
   display: flex;
-  justify-content: space-between;
-  gap: 40px;
-  color: $color-light-grey;
-  background-color: red;
-  padding: 5px 20px;
+  background-color: $white-bg;
+  text-align: center;
+  p {
+    color: $color-light-grey;
+    width: 100%;
+  }
 }

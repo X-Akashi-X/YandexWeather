@@ -12,7 +12,8 @@ import {
   selectActiveHourlyDay,
   selectVisibleHourlyDays,
 } from "@store/selectors/detailsSelectors";
-import { PRESSURE_TW_CHART_STEP } from "@constants/components/twoWeeksPressureChart";
+import DetailsTimeLineTemperature from "../DetailsTimeLineTemperature/DetailsTimeLineTemperature";
+import { DETAILS_TW_CHART_STEP } from "@constants/components/details";
 
 const DetailsRideSection = () => {
   const { period } = useParams();
@@ -36,7 +37,7 @@ const DetailsRideSection = () => {
   const activeHourlyData = dataHourly && activeHourlyDay;
 
   const width =
-    (activeHourlyDay?.fullHours.length ?? 1) * PRESSURE_TW_CHART_STEP;
+    (activeHourlyDay?.fullHours.length ?? 1) * DETAILS_TW_CHART_STEP;
 
   return (
     <section className={styles.section_wrapper}>
@@ -54,8 +55,11 @@ const DetailsRideSection = () => {
         touchRatio={1}
         key={width}
       >
-        <SwiperSlide style={{ width }}>
+        <SwiperSlide className={styles.slide} style={{ width }}>
           {activeHourlyDay && <DetailsTimeline activeDay={activeHourlyDay} />}
+          {activeHourlyDay && (
+            <DetailsTimeLineTemperature activeDay={activeHourlyDay} />
+          )}
         </SwiperSlide>
       </Swiper>
     </section>

@@ -1,0 +1,26 @@
+.main_wrapper {
+  display: flex;
+  background-color: $white-bg-opacity-strong-low;
+  backdrop-filter: blur(2px);
+  padding: 12px 0;
+  border-radius: $default-radius;
+  .item_wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 93px;
+    gap: 10px;
+    width: 93px;
+    align-items: center;
+    .effect_wrapper {
+      text-align: center;
+      font-weight: $week-bold-text;
+      img {
+        width: 40px;
+        height: auto;
+      }
+    }
+    .apparent {
+      color: $color-light-grey;
+    }
+  }
+}

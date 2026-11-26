@@ -16,6 +16,7 @@ import type { DayGroups, PeriodData } from "@ts/weather";
 import {
   getMagneticFieldCategory,
   getMoonPhase,
+  getRoadCategory,
   getUVCategory,
   getWeatherEffect,
   getWeatherInfo,
@@ -138,6 +139,19 @@ export const twoWeekHourlyData = (dataForecast: ApiForecast) => {
         twoWeekHourlyUV: Math.floor(dataForecast.hourly.uv_index[hour]),
         twoWeekHourlyUVCategory: getUVCategory(
           Math.floor(dataForecast.hourly.uv_index[hour]),
+        ),
+        twoWeekHourlyTemperature: shouldShowPlus(
+          Math.floor(dataForecast.hourly.temperature_2m[hour]),
+        ),
+        twoWeekHourlyApparentTemperature: shouldShowPlus(
+          Math.floor(dataForecast.hourly.apparent_temperature[hour]),
+        ),
+        twoWeekHourlyWeatherEffect: getWeatherEffect(
+          dataForecast.hourly.weather_code[hour],
+        ),
+        twoWeekHourlyRoadCategory: getRoadCategory(
+          dataForecast.hourly.precipitation[hour],
+          Math.floor(dataForecast.hourly.temperature_2m[hour]),
         ),
         isPast: new Date(currentTime) < new Date(),
       };
