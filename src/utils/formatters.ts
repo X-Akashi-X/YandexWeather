@@ -14,11 +14,12 @@ import {
   TODAY,
   TOMORROW,
 } from "@constants/daysCodes";
-import type { isFirstOnMonthDay } from "@ts/utils";
+import type { isFirstOnMonthDay, RoadSegment } from "@ts/utils";
 import type {
   AdvancedDayItem,
   DetailsPeriod,
   TwoWeekDayData,
+  TwoWeekHourlyItem,
 } from "@ts/weather";
 
 /**
@@ -314,4 +315,35 @@ export const getAdvancedTwoWeeks = (day: AdvancedDayItem) => {
  */
 export const getTwoWeekHourly = (day: TwoWeekDayData) => {
   return day.dateKey;
+};
+
+/**
+ * Groups consecutive hourly forecast items with identical road condition categories
+ * (`text` and `fill`) into contiguous index ranges.
+ *
+ * Useful for rendering merged timeline blocks or colored road status segments
+ * across hourly charts without repeating identical adjacent labels.
+ *
+ * @param hours - Array of hourly forecast items containing `twoWeekHourlyRoadCategory`.
+ * @returns An array of {@link RoadSegment} objects, each defining `startIndex`, `endIndex`, `text`, and `fill`.
+ */
+export const getRoadSegments = (hours: TwoWeekHourlyItem[]) => {
+  return hours.reduce<RoadSegment[]>((segments, hour, index) => {
+    const { text, fill } = hour.twoWeekHourlyRoadCategory;
+
+    const lastSegment = segments[segments.length - 1];
+
+    if (lastSegment && lastSegment.text === text && lastSegment.fill === fill) {
+      lastSegment.endIndex = index;
+    } else {
+      segments.push({
+        startIndex: index,
+        endIndex: index,
+        text,
+        fill,
+      });
+    }
+
+    return segments;
+  }, []);
 };

@@ -234,12 +234,24 @@ export function getMagneticFieldCategory(category: number) {
   return { fill: 1, color: "#c30101", text: "шторм" };
 }
 
+/**
+ * Determines the road surface condition category and its corresponding indicator color
+ * based on precipitation amount and air temperature.
+ *
+ * - `"гололед"` (ice): precipitation >= 0.1 mm and temperature <= 0°C.
+ * - `"мокро"` (wet): precipitation >= 0.1 mm and temperature > 0°C.
+ * - `"сухо"` (dry): precipitation < 0.1 mm.
+ *
+ * @param precipitation - Precipitation amount in millimeters (mm).
+ * @param temperature - Air temperature in degrees Celsius (°C).
+ * @returns An object containing the localized status label (`text`) and RGBA color string (`fill`).
+ */
 export function getRoadCategory(precipitation: number, temperature: number) {
   if (precipitation >= 0.1)
     return temperature <= 0
-      ? { text: "гололед", fill: "rgba(255, 122, 122, 1)" }
-      : { text: "мокро", fill: "rgba(254, 235, 137, 1)" };
-  return { text: "сухо", fill: "rgba(162, 235, 136, 1)" };
+      ? { text: "гололёд", fill: "rgba(255, 122, 122, 0.3)" }
+      : { text: "мокро", fill: "rgba(254, 235, 137, 0.3)" };
+  return { text: "сухо", fill: "rgba(162, 235, 136, 0.3)" };
 }
 
 /**

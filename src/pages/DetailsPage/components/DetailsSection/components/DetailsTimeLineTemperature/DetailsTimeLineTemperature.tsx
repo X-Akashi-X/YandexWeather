@@ -1,7 +1,7 @@
 import type { TwoWeekDayData } from "@ts/weather";
-import styles from "./detailsTimeLineTemperature.module.scss";
+import styles from "./detailsTimelineTemperature.module.scss";
 
-const DetailsTimeLineTemperature = ({
+const DetailsTimelineTemperature = ({
   activeDay,
 }: {
   activeDay: TwoWeekDayData;
@@ -30,4 +30,4 @@ const DetailsTimeLineTemperature = ({
   );
 };
 
-export default DetailsTimeLineTemperature;
+export default DetailsTimelineTemperature;

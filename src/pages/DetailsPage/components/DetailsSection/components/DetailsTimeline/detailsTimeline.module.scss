@@ -2,8 +2,10 @@
   display: flex;
   background-color: $white-bg;
   text-align: center;
+  width: max-content;
   p {
     color: $color-light-grey;
-    width: 100%;
+    width: 93px;
+    flex: 0 0 93px;
   }
 }

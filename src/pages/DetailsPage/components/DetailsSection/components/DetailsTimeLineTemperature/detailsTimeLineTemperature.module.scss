@@ -4,6 +4,7 @@
   backdrop-filter: blur(2px);
   padding: 12px 0;
   border-radius: $default-radius;
+  box-shadow: $default-shadow;
   .item_wrapper {
     display: flex;
     flex-direction: column;
@@ -14,6 +15,7 @@
     .effect_wrapper {
       text-align: center;
       font-weight: $week-bold-text;
+      margin-bottom: 22px;
       img {
         width: 40px;
         height: auto;

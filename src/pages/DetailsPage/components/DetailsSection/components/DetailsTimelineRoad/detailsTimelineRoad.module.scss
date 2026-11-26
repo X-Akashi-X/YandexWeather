@@ -1,0 +1,18 @@
+.main_wrapper {
+  padding: 12px 6px;
+  background-color: $white-bg-opacity-strong-low;
+  backdrop-filter: blur(2px);
+  border-radius: $default-radius;
+  box-shadow: $default-shadow;
+  .segments_wrapper {
+    padding: 12px 0;
+    display: flex;
+    gap: 6px;
+    margin: 0 3px;
+    .segment {
+      height: 46px;
+      border-radius: 12px;
+      backdrop-filter: blur(2px);
+    }
+  }
+}

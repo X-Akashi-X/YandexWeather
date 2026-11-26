@@ -6,3 +6,10 @@ export type isFirstOnMonthDay = {
   fallback: string | number;
   monthOnFirstItem?: boolean;
 };
+
+export type RoadSegment = {
+  startIndex: number;
+  endIndex: number;
+  text: string;
+  fill: string;
+};
