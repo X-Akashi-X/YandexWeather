@@ -18,28 +18,33 @@ const DetailsContentSection = ({
 }: DetailsContentSectionProps) => {
   const activeHourlyData = dataHourly && activeHourlyDay;
 
-  const updateOverlayTranslate = useCallback((translate: number) => {
-    const overlay = stickyOverlayRef.current;
+  const updateOverlayTranslate = useCallback(
+    (translate: number) => {
+      const overlay = stickyOverlayRef.current;
 
-    if (!overlay) return;
+      if (!overlay) return;
 
-    const labels = overlay.querySelectorAll<HTMLElement>("[data-sticky-label]");
+      const labels = overlay.querySelectorAll<HTMLElement>(
+        "[data-sticky-label]",
+      );
 
-    labels.forEach((label) => {
-      const startX = Number(label.dataset.startX ?? 0);
-      const nextStartX = label.dataset.nextStartX;
+      labels.forEach((label) => {
+        const startX = Number(label.dataset.startX ?? 0);
+        const nextStartX = label.dataset.nextStartX;
 
-      let x = Math.max(DEFAULT_STICKY_LEFT, startX + translate);
+        let x = Math.max(DEFAULT_STICKY_LEFT, startX + translate);
 
-      if (nextStartX !== undefined) {
-        const nextX = Number(nextStartX) + translate;
+        if (nextStartX !== undefined) {
+          const nextX = Number(nextStartX) + translate;
 
-        x = Math.min(x, nextX - label.offsetWidth);
-      }
+          x = Math.min(x, nextX - label.offsetWidth);
+        }
 
-      label.style.transform = `translate3d(${x}px, 0, 0)`;
-    });
-  }, []);
+        label.style.transform = `translate3d(${x}px, 0, 0)`;
+      });
+    },
+    [stickyOverlayRef],
+  );
 
   const handleSwiper = useCallback(
     (swiper: SwiperInstance) => {
