@@ -1,5 +1,6 @@
 import {
   HPA_TO_MMHG,
+  M_IN_KM,
   SECONDS_IN_HOUR,
   SECONDS_IN_MINUTE,
   WATER_TEMP_OFFSET,
@@ -152,6 +153,9 @@ export const twoWeekHourlyData = (dataForecast: ApiForecast) => {
         twoWeekHourlyRoadCategory: getRoadCategory(
           dataForecast.hourly.precipitation[hour],
           Math.floor(dataForecast.hourly.temperature_2m[hour]),
+        ),
+        twoWeekHourlyVisibility: Number(
+          (dataForecast.hourly.visibility[hour] / M_IN_KM).toFixed(1),
         ),
         isPast: new Date(currentTime) < new Date(),
       };

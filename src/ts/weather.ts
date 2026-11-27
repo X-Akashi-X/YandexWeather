@@ -101,6 +101,7 @@ export type TwoWeekHourlyItem = {
   twoWeekHourlyApparentTemperature: string;
   twoWeekHourlyWeatherEffect: string;
   twoWeekHourlyRoadCategory: ReturnType<typeof getRoadCategory>;
+  twoWeekHourlyVisibility: number;
 };
 
 export type TwoWeekDayData = {

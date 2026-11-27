@@ -156,10 +156,18 @@ const DetailsRideSection = () => {
               </div>
             )}
             {activeHourlyDay && (
-              <DetailsTimelineFewType
-                data={activeHourlyDay}
-                title="Видимость"
-              />
+              <DetailsTimelineFewType title="Видимость">
+                {activeHourlyDay.fullHours.map(
+                  ({ twoWeekHourlyVisibility, twoWeekHourlyTime }) => (
+                    <p key={twoWeekHourlyTime}>
+                      {twoWeekHourlyVisibility >= 10
+                        ? ">10"
+                        : twoWeekHourlyVisibility}
+                      км
+                    </p>
+                  ),
+                )}
+              </DetailsTimelineFewType>
             )}
           </SwiperSlide>
         </Swiper>

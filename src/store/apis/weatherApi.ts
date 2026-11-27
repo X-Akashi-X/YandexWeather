@@ -39,6 +39,7 @@ const FORECAST_HOURLY_FIELDS = [
   "surface_pressure",
   "uv_index",
   "precipitation",
+  "visibility",
 ].join(",");
 
 const FORECAST_CURRENT_FIELDS = [

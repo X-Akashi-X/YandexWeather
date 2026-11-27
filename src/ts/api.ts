@@ -26,6 +26,7 @@ type ForecastHourly = {
   relative_humidity_2m: number[];
   uv_index: number[];
   precipitation: number[];
+  visibility: number[];
 };
 
 type ForecastDaily = {

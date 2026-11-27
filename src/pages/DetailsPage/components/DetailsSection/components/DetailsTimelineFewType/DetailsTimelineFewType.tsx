@@ -1,18 +1,17 @@
-import type { TwoWeekDayData } from "@ts/weather";
+import styles from "./detailsTimelineFewType.module.scss";
+import type { ReactNode } from "react";
 
 const DetailsTimelineFewType = ({
-  data,
+  children,
   title,
 }: {
-  data: TwoWeekDayData;
+  children: ReactNode;
   title: string;
 }) => {
   return (
-    <div>
-      <p>{title}</p>
-      <div>
-        <p>{data.date}км</p>
-      </div>
+    <div className={styles.main_wrapper}>
+      <h3>{title}</h3>
+      <div className={styles.value_wrapper}>{children}</div>
     </div>
   );
 };
