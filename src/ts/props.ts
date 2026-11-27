@@ -10,7 +10,8 @@ import type {
   PeriodAverages,
   TwoWeekDayData,
 } from "./weather";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
+import type { selectVisibleHourlyDays } from "@store/selectors/detailsSelectors";
 {
   /*DetailedForecast*/
 }
@@ -305,4 +306,15 @@ export type UVIndexStateActive = {
   active?: TwoWeekDayData | null;
   setActive?: Dispatch<SetStateAction<string | null>>;
   activeDateKey?: string | null;
+};
+{
+  /*DetailsContentSection*/
+}
+export type DetailsContentSectionProps = {
+  children: ReactNode;
+  dataHourly: ReturnType<typeof selectVisibleHourlyDays>;
+  activeHourlyDay: TwoWeekDayData;
+  stickyOverlayRef: React.RefObject<HTMLDivElement | null>;
+  viewportRef: React.RefObject<HTMLDivElement | null>;
+  width: number;
 };
