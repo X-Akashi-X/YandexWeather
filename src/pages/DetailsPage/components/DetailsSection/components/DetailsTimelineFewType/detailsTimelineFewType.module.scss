@@ -1,9 +1,13 @@
 .main_wrapper {
   background-color: $white-bg-opacity-strong-low;
   backdrop-filter: blur(2px);
-  padding: 12px 6px;
+  padding: 12px 20px;
   border-radius: $default-radius;
   box-shadow: $default-shadow;
+  width: fit-content;
+  h3 {
+    padding-left: 18px;
+  }
   .value_wrapper {
     display: flex;
     p {

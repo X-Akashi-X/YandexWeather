@@ -13,7 +13,10 @@ import {
   selectVisibleAdvancedDays,
   selectVisibleHourlyDays,
 } from "@store/selectors/detailsSelectors";
-import { DETAILS_TW_CHART_STEP } from "@constants/components/details";
+import {
+  DETAILS_ROW_PADDING_X,
+  DETAILS_TW_CHART_STEP,
+} from "@constants/components/details";
 import {
   DetailsTimeline,
   DetailsTimelineRoad,
@@ -71,7 +74,8 @@ const DetailsSection = () => {
   const roadRowRef = useRef<HTMLDivElement>(null);
 
   const width =
-    (activeHourlyDay?.fullHours.length ?? 1) * DETAILS_TW_CHART_STEP;
+    (activeHourlyDay?.fullHours.length ?? 1) * DETAILS_TW_CHART_STEP +
+    DETAILS_ROW_PADDING_X * 2;
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
