@@ -72,6 +72,12 @@ const DetailsSection = () => {
   const viewportRef = useRef<HTMLDivElement>(null);
   const temperatureRowRef = useRef<HTMLDivElement>(null);
   const roadRowRef = useRef<HTMLDivElement>(null);
+  const visibilityRef = useRef<HTMLDivElement>(null);
+
+  const headerContainerRefs = useMemo(
+    () => [roadRowRef, visibilityRef],
+    [],
+  );
 
   const width =
     (activeHourlyDay?.fullHours.length ?? 1) * DETAILS_TW_CHART_STEP +
@@ -145,6 +151,7 @@ const DetailsSection = () => {
       {activeTab === "public" && visibleAdvancedDays && (
         <DetailedForecast data={visibleAdvancedDays} />
       )}
+
       {activeTab === "ride" && activeHourlyDay && (
         <DetailsContentSection
           dataHourly={dataHourly}
@@ -152,19 +159,19 @@ const DetailsSection = () => {
           stickyOverlayRef={stickyOverlayRef}
           viewportRef={viewportRef}
           width={width}
+          headerContainerRefs={headerContainerRefs}
         >
-          {activeHourlyDay && <DetailsTimeline activeDay={activeHourlyDay} />}
-          {activeHourlyDay && (
-            <div ref={temperatureRowRef}>
-              <DetailsTimelineTemperature activeDay={activeHourlyDay} />
-            </div>
-          )}
-          {activeHourlyDay && (
-            <div ref={roadRowRef}>
-              <DetailsTimelineRoad activeDay={activeHourlyDay} />
-            </div>
-          )}
-          {activeHourlyDay && (
+          <DetailsTimeline activeDay={activeHourlyDay} />
+
+          <div ref={temperatureRowRef}>
+            <DetailsTimelineTemperature activeDay={activeHourlyDay} />
+          </div>
+
+          <div ref={roadRowRef}>
+            <DetailsTimelineRoad activeDay={activeHourlyDay} />
+          </div>
+
+          <div ref={visibilityRef}>
             <DetailsTimelineFewType title="Видимость">
               {activeHourlyDay.fullHours.map(
                 ({ twoWeekHourlyVisibility, twoWeekHourlyTime }) => (
@@ -177,7 +184,7 @@ const DetailsSection = () => {
                 ),
               )}
             </DetailsTimelineFewType>
-          )}
+          </div>
         </DetailsContentSection>
       )}
     </section>

@@ -35,6 +35,7 @@ const FORECAST_HOURLY_FIELDS = [
   "apparent_temperature",
   "wind_speed_10m",
   "wind_direction_10m",
+  "wind_gusts_10m",
   "relative_humidity_2m",
   "surface_pressure",
   "uv_index",

@@ -4,9 +4,10 @@ import type { Swiper as SwiperInstance } from "swiper";
 import DetailsDaysGroup from "../DetailsDaysGroup/DetailsDaysGroup";
 import styles from "./detailsContentSection.module.scss";
 import { DEFAULT_STICKY_LEFT } from "@constants/components/details";
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import DetailsStickyLabels from "../DetailsStickyLabels/DetailsStickyLabels";
 import type { DetailsContentSectionProps } from "@ts/props";
+import DetailsStickyHeaders from "../DetailsStickyHeaders/DetailsStickyHeaders";
 
 const DetailsContentSection = ({
   children,
@@ -15,11 +16,16 @@ const DetailsContentSection = ({
   stickyOverlayRef,
   viewportRef,
   width,
+  headerContainerRefs,
 }: DetailsContentSectionProps) => {
   const activeHourlyData = dataHourly && activeHourlyDay;
 
+  const swiperTranslateRef = useRef(0);
+
   const updateOverlayTranslate = useCallback(
     (translate: number) => {
+      swiperTranslateRef.current = translate;
+
       const overlay = stickyOverlayRef.current;
 
       if (!overlay) return;
@@ -86,6 +92,14 @@ const DetailsContentSection = ({
         {activeHourlyDay && (
           <div className={styles.sticky_overlay} ref={stickyOverlayRef}>
             <DetailsStickyLabels activeDay={activeHourlyDay} />
+
+            <DetailsStickyHeaders
+              containerRefs={headerContainerRefs}
+              viewportRef={viewportRef}
+              swiperTranslateRef={swiperTranslateRef}
+              updateOverlayTranslate={updateOverlayTranslate}
+              refreshKey={activeHourlyDay}
+            />
           </div>
         )}
       </div>

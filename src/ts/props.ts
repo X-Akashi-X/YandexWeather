@@ -317,4 +317,16 @@ export type DetailsContentSectionProps = {
   stickyOverlayRef: React.RefObject<HTMLDivElement | null>;
   viewportRef: React.RefObject<HTMLDivElement | null>;
   width: number;
+  headerContainerRefs: React.RefObject<HTMLDivElement | null>[];
+};
+{
+  /*DetailsStickyHeaders*/
+}
+export type DetailsStickyHeadersProps = {
+  containerRefs: React.RefObject<HTMLDivElement | null>[];
+  viewportRef: React.RefObject<HTMLDivElement | null>;
+  swiperTranslateRef: React.RefObject<number>;
+  updateOverlayTranslate: (translate: number) => void;
+  refreshKey: unknown;
+  startOffsetX?: number;
 };

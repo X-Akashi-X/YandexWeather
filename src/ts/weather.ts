@@ -1,6 +1,7 @@
 import { DETAILS_PERIOD } from "@constants/components/details";
 import type {
   defaultCategoryType,
+  getMagneticFieldCategory,
   getMoonPhase,
   getRoadCategory,
   getUVCategory,
@@ -102,6 +103,10 @@ export type TwoWeekHourlyItem = {
   twoWeekHourlyWeatherEffect: string;
   twoWeekHourlyRoadCategory: ReturnType<typeof getRoadCategory>;
   twoWeekHourlyVisibility: number;
+  twoWeekHourlyWindSpeed: number;
+  twoWeekHourlyWindGusts: number;
+  twoWeekHourlyWindDirectionText: string;
+  twoWeekHourlyWindDirection: number;
 };
 
 export type TwoWeekDayData = {
@@ -109,6 +114,10 @@ export type TwoWeekDayData = {
   date: number;
   twoWeekUV: number;
   twoWeekUVCategory: ReturnType<typeof getUVCategory>;
+  twoWeekMagneticFieldCatefory: ReturnType<typeof getMagneticFieldCategory>;
+  twoWeekSunrise: string;
+  twoWeekSunset: string;
+  twoWeekSunDay: string;
   dateKey: string;
   hours: TwoWeekHourlyItem[];
   fullHours: TwoWeekHourlyItem[];
@@ -171,3 +180,10 @@ export type DetailsPeriod = (typeof DETAILS_PERIOD)[number];
 export const isDetailsPeriod = (
   value: string | undefined,
 ): value is DetailsPeriod => DETAILS_PERIOD.some((period) => period === value);
+
+export type StickyHeader = {
+  id: number;
+  text: string;
+  startX: number;
+  top: number;
+};

@@ -157,6 +157,15 @@ export const twoWeekHourlyData = (dataForecast: ApiForecast) => {
         twoWeekHourlyVisibility: Number(
           (dataForecast.hourly.visibility[hour] / M_IN_KM).toFixed(1),
         ),
+        twoWeekHourlyWindSpeed: dataForecast.hourly.wind_speed_10m[hour],
+        twoWeekHourlyWindGusts: Math.floor(
+          dataForecast.hourly.wind_gusts_10m[hour],
+        ),
+        twoWeekHourlyWindDirection:
+          dataForecast.hourly.wind_direction_10m[hour],
+        twoWeekHourlyWindDirectionText: getWindDirection(
+          dataForecast.hourly.wind_direction_10m[hour],
+        ),
         isPast: new Date(currentTime) < new Date(),
       };
     });
@@ -180,25 +189,51 @@ export const twoWeekHourlyData = (dataForecast: ApiForecast) => {
     };
   });
 
-  const finalDaysData = groupedDaysData.slice(1).map((day, i) => ({
-    formatedDate: new Date(thinnedDays[i + 1].date).toLocaleDateString(
-      "ru-RU",
-      {
-        weekday: "short",
-        day: "numeric",
-      },
-    ),
-    dateKey: thinnedDays[i + 1].date,
-    date: new Date(thinnedDays[i + 1].date).getDate(),
-    twoWeekUV: Math.floor(dataForecast.daily.uv_index_max[i + 1]),
-    twoWeekUVCategory: getUVCategory(
-      Math.floor(dataForecast.daily.uv_index_max[i + 1]),
-    ),
-    hours: day.hours,
-    fullHours: day.fullHours,
-    dayHours: day.dayHours,
-    isToday: thinnedDays[i + 1].date === now,
-  }));
+  const finalDaysData = groupedDaysData.slice(1).map((day, i) => {
+    const getSunDay = () => {
+      const hours = Math.floor(
+        dataForecast.daily.daylight_duration[i + 1] / SECONDS_IN_HOUR,
+      );
+      const minutes = Math.floor(
+        (dataForecast.daily.daylight_duration[i + 1] % SECONDS_IN_HOUR) /
+          SECONDS_IN_MINUTE,
+      );
+
+      return `${hours} ч ${minutes} мин`;
+    };
+
+    const todayMaxPressure = Math.floor(
+      dataForecast.daily.surface_pressure_max[i + 1] * HPA_TO_MMHG,
+    );
+    const tomorrowMaxPressure = dataForecast.daily.surface_pressure_max[i + 2]
+      ? Math.floor(dataForecast.daily.surface_pressure_max[i + 2] * HPA_TO_MMHG)
+      : todayMaxPressure;
+    const magneticField = Math.abs(todayMaxPressure - tomorrowMaxPressure);
+
+    return {
+      formatedDate: new Date(thinnedDays[i + 1].date).toLocaleDateString(
+        "ru-RU",
+        {
+          weekday: "short",
+          day: "numeric",
+        },
+      ),
+      dateKey: thinnedDays[i + 1].date,
+      date: new Date(thinnedDays[i + 1].date).getDate(),
+      twoWeekUV: Math.floor(dataForecast.daily.uv_index_max[i + 1]),
+      twoWeekUVCategory: getUVCategory(
+        Math.floor(dataForecast.daily.uv_index_max[i + 1]),
+      ),
+      twoWeekMagneticFieldCatefory: getMagneticFieldCategory(magneticField),
+      twoWeekSunrise: dataForecast.daily.sunrise[i + 1].split("T")[1],
+      twoWeekSunset: dataForecast.daily.sunset[i + 1].split("T")[1],
+      twoWeekSunDay: getSunDay(),
+      hours: day.hours,
+      fullHours: day.fullHours,
+      dayHours: day.dayHours,
+      isToday: thinnedDays[i + 1].date === now,
+    };
+  });
 
   const threeDays = finalDaysData.slice(0, 3);
   const sixDays = finalDaysData.slice(0, 6);

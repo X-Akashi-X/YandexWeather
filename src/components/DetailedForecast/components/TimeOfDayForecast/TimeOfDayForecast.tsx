@@ -1,6 +1,6 @@
 import type { TimeOfDayItemsObject } from "@ts/props";
 import styles from "./timeOfDayForecast.module.scss";
-import Arrow from "@assets/icons/detailedForecast/directionArrowIcon.svg";
+import Arrow from "@assets/icons/directionArrowIcon.svg";
 
 const TimeOfDayForecast = ({ data }: TimeOfDayItemsObject) => {
   const {

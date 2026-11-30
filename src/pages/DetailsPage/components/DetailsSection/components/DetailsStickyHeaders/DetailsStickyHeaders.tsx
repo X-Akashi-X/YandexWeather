@@ -1,0 +1,131 @@
+import type { DetailsStickyHeadersProps } from "@ts/props";
+import styles from "./detailsStickyHeaders.module.scss";
+import { useLayoutEffect, useState } from "react";
+import type { StickyHeader } from "@ts/weather";
+
+const DetailsStickyHeaders = ({
+  containerRefs,
+  viewportRef,
+  swiperTranslateRef,
+  updateOverlayTranslate,
+  refreshKey,
+  startOffsetX = 15,
+}: DetailsStickyHeadersProps) => {
+  const [headers, setHeaders] = useState<StickyHeader[]>([]);
+
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+
+    if (!viewport) return;
+
+    const measureHeaders = () => {
+      const viewportRect = viewport.getBoundingClientRect();
+      const translate = swiperTranslateRef.current;
+
+      const nextHeaders = containerRefs.flatMap((container, index) => {
+        const heading = container.current?.querySelector("h3");
+        const text = heading?.textContent?.trim();
+
+        if (!heading || !text) return [];
+
+        heading.dataset.stickySource = "true";
+
+        const rect = heading.getBoundingClientRect();
+
+        const headerOffsetX = index === 0 ? 29 : 15;
+
+        return [
+          {
+            id: index,
+            text,
+            startX: rect.left - viewportRect.left - translate + headerOffsetX,
+            top: rect.top - viewportRect.top,
+          },
+        ];
+      });
+
+      setHeaders((current) => {
+        const isEqual =
+          current.length === nextHeaders.length &&
+          current.every((header, i) => {
+            const next = nextHeaders[i];
+
+            return (
+              header.top === next.top &&
+              header.startX === next.startX &&
+              header.text === next.text
+            );
+          });
+
+        return isEqual ? current : nextHeaders;
+      });
+    };
+
+    measureHeaders();
+
+    const resizeObserver = new ResizeObserver(measureHeaders);
+
+    resizeObserver.observe(viewport);
+
+    const mutationObservers: MutationObserver[] = [];
+
+    containerRefs.forEach((container) => {
+      if (!container.current) return;
+
+      resizeObserver.observe(container.current);
+
+      const observer = new MutationObserver(measureHeaders);
+
+      observer.observe(container.current, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+
+      mutationObservers.push(observer);
+    });
+
+    return () => {
+      resizeObserver.disconnect();
+
+      mutationObservers.forEach((observer) => observer.disconnect());
+
+      containerRefs.forEach((container) => {
+        container.current
+          ?.querySelectorAll<HTMLElement>('[data-sticky-source="true"]')
+          .forEach((heading) => {
+            delete heading.dataset.stickySource;
+          });
+      });
+    };
+  }, [
+    containerRefs,
+    viewportRef,
+    swiperTranslateRef,
+    refreshKey,
+    startOffsetX,
+  ]);
+
+  useLayoutEffect(
+    () => updateOverlayTranslate(swiperTranslateRef.current),
+    [headers, swiperTranslateRef, updateOverlayTranslate],
+  );
+
+  return (
+    <>
+      {headers.map(({ id, text, startX, top }) => (
+        <div
+          className={styles.heading_label}
+          data-sticky-label
+          data-start-x={startX}
+          style={{ top }}
+          key={id}
+        >
+          {text}
+        </div>
+      ))}
+    </>
+  );
+};
+
+export default DetailsStickyHeaders;
