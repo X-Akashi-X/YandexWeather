@@ -97,12 +97,7 @@ const DetailsStickyHeaders = ({
           });
       });
     };
-  }, [
-    containerRefs,
-    viewportRef,
-    swiperTranslateRef,
-    refreshKey,
-  ]);
+  }, [containerRefs, viewportRef, swiperTranslateRef, refreshKey]);
 
   useLayoutEffect(
     () => updateOverlayTranslate(swiperTranslateRef.current),

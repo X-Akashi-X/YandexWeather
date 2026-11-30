@@ -114,10 +114,12 @@ export type TwoWeekDayData = {
   date: number;
   twoWeekUV: number;
   twoWeekUVCategory: ReturnType<typeof getUVCategory>;
+  twoWeekMagneticField: number;
   twoWeekMagneticFieldCatefory: ReturnType<typeof getMagneticFieldCategory>;
   twoWeekSunrise: string;
   twoWeekSunset: string;
   twoWeekSunDay: string;
+  twoWeekMoonPhase: ReturnType<typeof getMoonPhase>;
   dateKey: string;
   hours: TwoWeekHourlyItem[];
   fullHours: TwoWeekHourlyItem[];

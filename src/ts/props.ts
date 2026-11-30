@@ -77,7 +77,7 @@ export type TodayFeelingSlides = {
   todayMoonPhase: ReturnType<typeof getMoonPhase>;
 };
 
-type FeelingSlidesItems = {
+type FeelingItems = {
   img?: string;
   category?: ReturnType<typeof defaultCategoryType>;
   title: string;
@@ -87,8 +87,8 @@ type FeelingSlidesItems = {
   link: string;
 };
 
-export type FeelingSlidesItemsObject = {
-  data: FeelingSlidesItems;
+export type roadFeelingItemsObjectRef = {
+  data: FeelingItems;
 };
 {
   /*WeekStatus*/

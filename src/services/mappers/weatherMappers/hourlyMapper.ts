@@ -224,10 +224,12 @@ export const twoWeekHourlyData = (dataForecast: ApiForecast) => {
       twoWeekUVCategory: getUVCategory(
         Math.floor(dataForecast.daily.uv_index_max[i + 1]),
       ),
+      twoWeekMagneticField: magneticField,
       twoWeekMagneticFieldCatefory: getMagneticFieldCategory(magneticField),
       twoWeekSunrise: dataForecast.daily.sunrise[i + 1].split("T")[1],
       twoWeekSunset: dataForecast.daily.sunset[i + 1].split("T")[1],
       twoWeekSunDay: getSunDay(),
+      twoWeekMoonPhase: getMoonPhase(dataForecast.daily.moon_phase[i + 1]),
       hours: day.hours,
       fullHours: day.fullHours,
       dayHours: day.dayHours,

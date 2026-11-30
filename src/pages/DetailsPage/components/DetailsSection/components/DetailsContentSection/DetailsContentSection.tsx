@@ -1,14 +1,17 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
-import DetailsDaysGroup from "../DetailsDaysGroup/DetailsDaysGroup";
 import styles from "./detailsContentSection.module.scss";
 import { DEFAULT_STICKY_LEFT } from "@constants/components/details";
 import { useCallback, useRef } from "react";
-import DetailsStickyLabels from "../DetailsStickyLabels/DetailsStickyLabels";
 import type { DetailsContentSectionProps } from "@ts/props";
-import DetailsStickyHeaders from "../DetailsStickyHeaders/DetailsStickyHeaders";
-import { DetailsGeneralInfo } from "../indexComponents";
+import {
+  DetailsDaysGroup,
+  DetailsGeneralInfo,
+  DetailsStickyHeaders,
+  DetailsStickyLabels,
+  DetailsWeatherAndFeelings,
+} from "../indexComponents";
 
 const DetailsContentSection = ({
   children,
@@ -105,8 +108,9 @@ const DetailsContentSection = ({
           </div>
         )}
       </div>
-      
+
       <DetailsGeneralInfo activeDay={activeHourlyDay} />
+      <DetailsWeatherAndFeelings activeDay={activeHourlyDay} />
     </section>
   );
 };

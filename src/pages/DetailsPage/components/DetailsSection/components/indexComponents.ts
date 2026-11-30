@@ -6,3 +6,7 @@ export { default as DetailsTimelineRoad } from "./DetailsTimelineRoad/DetailsTim
 export { default as DetailsTimelineFewType } from "./DetailsTimelineFewType/DetailsTimelineFewType";
 export { default as DetailsTimelineWind } from "./DetailsTimelineWind/DetailsTimelineWind";
 export { default as DetailsGeneralInfo } from "./DetailsGeneralInfo/DetailsGeneralInfo";
+export { default as DetailsWeatherAndFeelings } from "./DetailsWeatherAndFeelings/DetailsWeatherAndFeelings";
+export { default as DetailsDaysGroup } from "./DetailsDaysGroup/DetailsDaysGroup";
+export { default as DetailsStickyLabels } from "./DetailsStickyLabels/DetailsStickyLabels";
+export { default as DetailsStickyHeaders } from "./DetailsStickyHeaders/DetailsStickyHeaders";
