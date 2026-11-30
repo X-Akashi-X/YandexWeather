@@ -328,5 +328,4 @@ export type DetailsStickyHeadersProps = {
   swiperTranslateRef: React.RefObject<number>;
   updateOverlayTranslate: (translate: number) => void;
   refreshKey: unknown;
-  startOffsetX?: number;
 };

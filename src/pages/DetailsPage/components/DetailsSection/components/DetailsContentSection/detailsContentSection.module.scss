@@ -2,12 +2,12 @@
   padding: 16px 20px;
   border-radius: $default-radius;
   background-color: $white-bg;
+  overflow: hidden;
   .chart_viewport {
     position: relative;
-    overflow: hidden;
     width: 100%;
+    margin-bottom: 15px;
     .charts_wrapper {
-      overflow: hidden;
       cursor: pointer;
       .slide {
         position: relative;
@@ -25,7 +25,7 @@
           background-image: url("@assets/icons/detailsPage/blueLine.svg");
           background-size: 93px 100%;
           background-repeat: repeat;
-          background-position: 113px;
+          background-position: 103px;
           mask-image: linear-gradient(
             to right,
             transparent 0,

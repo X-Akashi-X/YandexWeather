@@ -22,12 +22,12 @@
   align-items: center;
   justify-content: flex-start;
   width: max-content;
-  padding: 4px 14px;
+  padding: 4px 14px; 
   border-radius: $default-radius;
   white-space: nowrap;
   will-change: transform;
   z-index: 2;
   &[data-first-segment="true"] {
-    padding-left: 0;
+    padding-left: 4px;
   }
 }

@@ -5,3 +5,4 @@ export { default as DetailsTimeline } from "./DetailsTimeline/DetailsTimeline";
 export { default as DetailsTimelineRoad } from "./DetailsTimelineRoad/DetailsTimelineRoad";
 export { default as DetailsTimelineFewType } from "./DetailsTimelineFewType/DetailsTimelineFewType";
 export { default as DetailsTimelineWind } from "./DetailsTimelineWind/DetailsTimelineWind";
+export { default as DetailsGeneralInfo } from "./DetailsGeneralInfo/DetailsGeneralInfo";

@@ -9,7 +9,6 @@ const DetailsStickyHeaders = ({
   swiperTranslateRef,
   updateOverlayTranslate,
   refreshKey,
-  startOffsetX = 15,
 }: DetailsStickyHeadersProps) => {
   const [headers, setHeaders] = useState<StickyHeader[]>([]);
 
@@ -32,7 +31,7 @@ const DetailsStickyHeaders = ({
 
         const rect = heading.getBoundingClientRect();
 
-        const headerOffsetX = index === 0 ? 29 : 15;
+        const headerOffsetX = index === 0 ? 19 : 10;
 
         return [
           {
@@ -103,7 +102,6 @@ const DetailsStickyHeaders = ({
     viewportRef,
     swiperTranslateRef,
     refreshKey,
-    startOffsetX,
   ]);
 
   useLayoutEffect(

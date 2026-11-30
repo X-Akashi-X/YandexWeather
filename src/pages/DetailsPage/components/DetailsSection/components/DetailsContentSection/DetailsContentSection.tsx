@@ -8,6 +8,7 @@ import { useCallback, useRef } from "react";
 import DetailsStickyLabels from "../DetailsStickyLabels/DetailsStickyLabels";
 import type { DetailsContentSectionProps } from "@ts/props";
 import DetailsStickyHeaders from "../DetailsStickyHeaders/DetailsStickyHeaders";
+import { DetailsGeneralInfo } from "../indexComponents";
 
 const DetailsContentSection = ({
   children,
@@ -74,6 +75,7 @@ const DetailsContentSection = ({
           activeDay={activeHourlyDay}
         />
       )}
+
       <div className={styles.chart_viewport} ref={viewportRef}>
         <Swiper
           className={styles.charts_wrapper}
@@ -103,6 +105,8 @@ const DetailsContentSection = ({
           </div>
         )}
       </div>
+      
+      <DetailsGeneralInfo activeDay={activeHourlyDay} />
     </section>
   );
 };
