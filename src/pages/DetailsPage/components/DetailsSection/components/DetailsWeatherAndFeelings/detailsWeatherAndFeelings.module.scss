@@ -2,3 +2,10 @@
   display: flex;
   gap: 16px;
 }
+
+@media (max-width: $tablet-screen) {
+  .section_wrapper {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

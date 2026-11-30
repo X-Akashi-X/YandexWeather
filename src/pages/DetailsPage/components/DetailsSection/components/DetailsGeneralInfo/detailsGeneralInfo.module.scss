@@ -30,3 +30,11 @@
     }
   }
 }
+
+@media (max-width: $tablet-screen) {
+  .main_wrapper {
+    .generals_wrapper {
+      grid-template-columns: 1fr;
+    }
+  }
+}

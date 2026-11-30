@@ -8,6 +8,7 @@ import type { AppDispatch, RootState } from "@store/store";
 import { selectVisibleHourlyDays } from "@store/selectors/detailsSelectors";
 import useServices from "@services/useServices";
 import type { DetailsPeriod } from "@ts/weather";
+import HomeTabletButton from "@components/HomeTabletButton/HomeTabletButton";
 
 const DetailsDateAndTabs = ({
   activeTab,
@@ -29,6 +30,14 @@ const DetailsDateAndTabs = ({
 
   return (
     <section className={styles.section_wrapper}>
+      <HomeTabletButton
+        style={{
+          position: "relative",
+          marginBottom: "10px",
+          left: "-15px",
+          top: "-5px",
+        }}
+      />
       <h2>Погода на {visibleHourlyDays?.periodTitle}</h2>
       <Swiper
         modules={[FreeMode]}
