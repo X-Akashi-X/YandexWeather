@@ -21,6 +21,7 @@ import {
   DetailsTimeline,
   DetailsTimelineRoad,
   DetailsTimelineFewType,
+  DetailsTimelineWind,
 } from "./components/indexComponents";
 import DetailsTimelineTemperature from "./components/DetailsTimelineTemperature/DetailsTimelineTemperature";
 
@@ -71,11 +72,12 @@ const DetailsSection = () => {
   const stickyOverlayRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const temperatureRowRef = useRef<HTMLDivElement>(null);
-  const roadRowRef = useRef<HTMLDivElement>(null);
+  const roadRef = useRef<HTMLDivElement>(null);
   const visibilityRef = useRef<HTMLDivElement>(null);
+  const windRef = useRef<HTMLDivElement>(null);
 
   const headerContainerRefs = useMemo(
-    () => [roadRowRef, visibilityRef],
+    () => [roadRef, visibilityRef, windRef],
     [],
   );
 
@@ -86,15 +88,18 @@ const DetailsSection = () => {
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
     const temperatureRow = temperatureRowRef.current;
-    const roadRow = roadRowRef.current;
+    const roadRow = roadRef.current;
+    const windRow = windRef.current;
     const overlay = stickyOverlayRef.current;
 
-    if (!viewport || !temperatureRow || !roadRow || !overlay) return;
+    if (!viewport || !temperatureRow || !roadRow || !overlay || !windRow)
+      return;
 
     const updatePosition = () => {
       const viewportTop = viewport.getBoundingClientRect().top;
       const temperatureRect = temperatureRow.getBoundingClientRect();
       const roadRect = roadRow.getBoundingClientRect();
+      const windRect = windRow.getBoundingClientRect();
 
       overlay.style.setProperty(
         "--apparent-label-top",
@@ -105,6 +110,11 @@ const DetailsSection = () => {
         "--road-label-top",
         `${roadRect.top - viewportTop + (roadRect.height - 5) / 2}px`,
       );
+
+      overlay.style.setProperty(
+        "--gusts-label-top",
+        `${windRect.top - viewportTop + (windRect.height + 50) / 2}px`,
+      );
     };
 
     updatePosition();
@@ -114,6 +124,7 @@ const DetailsSection = () => {
     observer.observe(viewport);
     observer.observe(temperatureRow);
     observer.observe(roadRow);
+    observer.observe(windRow);
 
     return () => observer.disconnect();
   }, [activeHourlyDay?.dateKey, width]);
@@ -167,7 +178,7 @@ const DetailsSection = () => {
             <DetailsTimelineTemperature activeDay={activeHourlyDay} />
           </div>
 
-          <div ref={roadRowRef}>
+          <div ref={roadRef}>
             <DetailsTimelineRoad activeDay={activeHourlyDay} />
           </div>
 
@@ -184,6 +195,10 @@ const DetailsSection = () => {
                 ),
               )}
             </DetailsTimelineFewType>
+          </div>
+
+          <div ref={windRef}>
+            <DetailsTimelineWind activeDay={activeHourlyDay} />
           </div>
         </DetailsContentSection>
       )}

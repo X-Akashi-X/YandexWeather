@@ -18,7 +18,7 @@ const DetailsStickyLabels = ({ activeDay }: { activeDay: TwoWeekDayData }) => {
   return (
     <>
       <div
-        className={styles.apparent_label}
+        className={`${styles.between_label} ${styles.apparent_label}`}
         data-sticky-label
         data-start-x={DETAILS_ROW_PADDING_X + DETAILS_APPARENT_LABEL_START_X}
       >
@@ -50,6 +50,14 @@ const DetailsStickyLabels = ({ activeDay }: { activeDay: TwoWeekDayData }) => {
           </div>
         );
       })}
+
+      <div
+        className={`${styles.between_label} ${styles.gusts_label}`}
+        data-sticky-label
+        data-start-x={DETAILS_ROW_PADDING_X + DETAILS_APPARENT_LABEL_START_X}
+      >
+        Порывы
+      </div>
     </>
   );
 };
