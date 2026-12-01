@@ -10,8 +10,17 @@ export const useDetailsRefs = () => {
   const humidityRef = useRef<HTMLDivElement>(null);
   const UVRef = useRef<HTMLDivElement>(null);
   const pressureRef = useRef<HTMLDivElement>(null);
+  const soilTemperatureRef = useRef<HTMLDivElement>(null);
   const headerContainerRefs = useMemo(
-    () => [roadRef, visibilityRef, windRef, humidityRef, UVRef, pressureRef],
+    () => [
+      roadRef,
+      visibilityRef,
+      windRef,
+      humidityRef,
+      UVRef,
+      pressureRef,
+      soilTemperatureRef,
+    ],
     [],
   );
 
@@ -25,6 +34,7 @@ export const useDetailsRefs = () => {
     humidityRef,
     UVRef,
     pressureRef,
+    soilTemperatureRef,
     headerContainerRefs,
   };
 };

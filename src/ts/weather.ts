@@ -108,6 +108,7 @@ export type TwoWeekHourlyItem = {
   twoWeekHourlyWindDirectionText: string;
   twoWeekHourlyWindDirection: number;
   twoWeekHourlyHumidity: number;
+  twoWeekHourlySoilTemperature: string;
 };
 
 export type TwoWeekDayData = {

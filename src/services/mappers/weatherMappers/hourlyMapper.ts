@@ -169,6 +169,9 @@ export const twoWeekHourlyData = (dataForecast: ApiForecast) => {
         twoWeekHourlyHumidity: Math.floor(
           dataForecast.hourly.relative_humidity_2m[hour],
         ),
+        twoWeekHourlySoilTemperature: shouldShowPlus(
+          Math.floor(dataForecast.hourly.soil_temperature_0cm[hour]),
+        ),
         isPast: new Date(currentTime) < new Date(),
       };
     });

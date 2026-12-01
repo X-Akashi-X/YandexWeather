@@ -28,6 +28,7 @@ type ForecastHourly = {
   precipitation: number[];
   visibility: number[];
   wind_gusts_10m: number[];
+  soil_temperature_0cm: number[];
 };
 
 type ForecastDaily = {

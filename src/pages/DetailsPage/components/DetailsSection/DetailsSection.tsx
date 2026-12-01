@@ -17,7 +17,7 @@ import {
   DETAILS_TW_CHART_STEP,
 } from "@constants/components/details";
 import { useDetailsRefs } from "@hooks/useDetailsRefs";
-import { DetailsRide, DetailsRunningSport } from "./indexTabs";
+import { DetailsGarden, DetailsRide, DetailsRunningSport } from "./indexTabs";
 
 /**
  * Displays the detailed weather forecast section for a specific time period.
@@ -186,6 +186,14 @@ const DetailsSection = () => {
           )}
           {activeTab === "runningSport" && (
             <DetailsRunningSport
+              dataHourly={dataHourly}
+              activeHourlyDay={activeHourlyDay}
+              width={width}
+              refs={detailsRefs}
+            />
+          )}
+          {activeTab === "garden" && (
+            <DetailsGarden
               dataHourly={dataHourly}
               activeHourlyDay={activeHourlyDay}
               width={width}

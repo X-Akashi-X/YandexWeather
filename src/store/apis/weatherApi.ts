@@ -41,6 +41,7 @@ const FORECAST_HOURLY_FIELDS = [
   "uv_index",
   "precipitation",
   "visibility",
+  "soil_temperature_0cm",
 ].join(",");
 
 const FORECAST_CURRENT_FIELDS = [
