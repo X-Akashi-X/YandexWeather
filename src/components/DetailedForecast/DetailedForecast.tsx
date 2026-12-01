@@ -44,7 +44,11 @@ const DetailedForecast = ({ data, isTo }: DetailedForecastProps) => {
             night,
           });
 
-          const itemAttributes = getDayItemAttributes(i, advancedWeekdayCode);
+          const itemAttributes = getDayItemAttributes(
+            i,
+            advancedWeekdayCode,
+            advancedDateKey,
+          );
 
           const content = (
             <>
@@ -137,7 +141,7 @@ const DetailedForecast = ({ data, isTo }: DetailedForecastProps) => {
           return isTo ? (
             <Link
               to="details/10-day-weather"
-              state={{ scrollToDay: i }}
+              state={{ scrollToDay: advancedDateKey }}
               className={styles.main_wrapper}
               key={advancedDateKey}
             >

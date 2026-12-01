@@ -26,15 +26,17 @@ import {
 } from "./indexTabs";
 
 /**
- * Displays the detailed weather forecast section for a specific time period.
+ * Main detailed weather forecast section for a specific route period.
  *
- * Validates the `period` route parameter, selects filtered two-week forecast data,
- * handles smooth scrolling to a specific day passed via router navigation state,
- * and renders either the public forecast list or the ride forecast section based on `activeTab`.
+ * Responsibilities:
+ * - Validates the `period` route parameter and redirects to `"/"` if invalid.
+ * - Selects filtered daily (`visibleAdvancedDays`) and hourly (`dataHourly`, `activeHourlyDay`) forecast data from Redux.
+ * - Dynamically measures timeline row positions via `ResizeObserver` and updates CSS custom properties
+ *   (`--apparent-label-top`, `--road-label-top`, `--gusts-label-top`) on the sticky overlay container.
+ * - Handles smooth scrolling to a target day card when `scrollToDay` is passed in router navigation state.
+ * - Renders period navigation tabs alongside the active category view (`public`, `ride`, `runningSport`, `garden`, `fishing`, or `waterSport`).
  *
- * Redirects to the home page (`"/"`) if the route `period` parameter is invalid.
- *
- * @returns The rendered details section or a `<Navigate>` redirect on invalid period.
+ * @returns The rendered details section or a `<Navigate>` redirect when `period` is invalid.
  */
 const DetailsSection = () => {
   const { period } = useParams();

@@ -3,6 +3,18 @@ import styles from "./detailsStickyHeaders.module.scss";
 import { useCallback, useLayoutEffect, useState } from "react";
 import type { StickyHeader } from "@ts/weather";
 
+/**
+ * Renders and positions floating sticky row headers over the horizontally scrollable timeline viewport.
+ *
+ * Responsibilities:
+ * - Queries `<h3>` elements inside the provided `containerRefs` and computes their initial `startX` and `top` coordinates relative to `viewportRef`.
+ * - Marks source `<h3>` headings with `data-sticky-source="true"` (typically to visually hide originals while overlay clones are active) and cleans up the attribute on unmount.
+ * - Watches for layout and DOM text changes via `ResizeObserver` and `MutationObserver` to keep header coordinates synchronized.
+ * - Triggers `updateOverlayTranslate` whenever measured headers update so horizontal sticky transforms stay aligned with Swiper's scroll position.
+ *
+ * @param props - Component props defined by {@link DetailsStickyHeadersProps}.
+ * @returns A fragment of positioned sticky header label elements.
+ */
 const DetailsStickyHeaders = ({
   containerRefs,
   viewportRef,

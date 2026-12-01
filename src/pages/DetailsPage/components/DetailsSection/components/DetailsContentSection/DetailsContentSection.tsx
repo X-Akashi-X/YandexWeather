@@ -2,8 +2,11 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
 import styles from "./detailsContentSection.module.scss";
-import { DEFAULT_STICKY_LEFT } from "@constants/components/details";
-import { useCallback, useLayoutEffect, useRef } from "react";
+import {
+  DEFAULT_STICKY_LEFT,
+  DETAILS_TW_CHART_STEP,
+} from "@constants/components/details";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import type { DetailsContentSectionProps } from "@ts/props";
 import {
   DetailsDaysGroup,
@@ -14,7 +17,21 @@ import {
 } from "../indexComponents";
 import { useSelector } from "react-redux";
 import type { RootState } from "@store/store";
+import { useSwiperStepScroll } from "@hooks/useSwiperStepScroll";
+import Arrow from "@assets/icons/arrowMore.svg";
 
+/**
+ * Container layout for specialized hourly forecast tabs (`ride`, `runningSport`, `garden`, `fishing`, `waterSport`).
+ *
+ * Responsibilities:
+ * - Renders the day selector bar (`DetailsDaysGroup`) and summary sections (`DetailsGeneralInfo`, `DetailsWeatherAndFeelings`).
+ * - Hosts a horizontally scrollable `Swiper` timeline viewport with step navigation buttons (`До` / `После`).
+ * - Automatically scrolls to the current hour when viewing today's forecast, or resets to index `0` for other days.
+ * - Synchronizes horizontal `translate3d` offsets of sticky overlay labels and section headers with Swiper's scroll position.
+ *
+ * @param props - Component props defined by {@link DetailsContentSectionProps}.
+ * @returns The rendered hourly forecast content section.
+ */
 const DetailsContentSection = ({
   children,
   dataHourly,
@@ -108,6 +125,40 @@ const DetailsContentSection = ({
     swiperTranslateRef,
   ]);
 
+  const {
+    swiper,
+    setSwiper,
+    scroll,
+    isEnd,
+    isStart,
+    updateEdges,
+    scrollToIndex,
+  } = useSwiperStepScroll(DETAILS_TW_CHART_STEP, 4);
+
+  const getCurrentIndex = useCallback(() => {
+    const now = new Date();
+    const todayKey = now.toLocaleDateString("sv-SE");
+
+    return activeHourlyDay.dateKey === todayKey ? now.getHours() : 0;
+  }, [activeHourlyDay.dateKey]);
+
+  useEffect(() => {
+    if (!swiper) return;
+
+    const frame = requestAnimationFrame(() => {
+      swiper.update();
+      scrollToIndex(getCurrentIndex());
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [
+    swiper,
+    activeHourlyDay.dateKey,
+    activeHourlyDay.fullHours.length,
+    scrollToIndex,
+    getCurrentIndex,
+  ]);
+
   return (
     <section className={styles.section_wrapper}>
       {activeHourlyData && (
@@ -118,6 +169,15 @@ const DetailsContentSection = ({
       )}
 
       <div className={styles.chart_viewport} ref={viewportRef}>
+        <button
+          className={styles.arrow_left}
+          onClick={() => scroll(-1)}
+          disabled={isStart}
+        >
+          <img src={Arrow} alt="" style={{ rotate: "89deg" }} />
+          <p>До</p>
+        </button>
+
         <Swiper
           className={styles.charts_wrapper}
           modules={[FreeMode]}
@@ -126,12 +186,34 @@ const DetailsContentSection = ({
           touchRatio={1}
           key={`${activeHourlyDay?.dateKey}-${width}`}
           onSwiper={handleSwiper}
-          onSetTranslate={handleSetTranslate}
+          onSetTranslate={(s, translate) => {
+            handleSetTranslate(s, translate);
+            setSwiper(s);
+            updateEdges(s);
+          }}
+          onProgress={updateEdges}
+          onResize={(s) => {
+            updateEdges(s);
+
+            requestAnimationFrame(() => {
+              scrollToIndex(getCurrentIndex());
+            });
+          }}
         >
           <SwiperSlide className={styles.slide} style={{ width }}>
             {children}
           </SwiperSlide>
         </Swiper>
+
+        <button
+          className={styles.arrow_right}
+          onClick={() => scroll(1)}
+          disabled={isEnd}
+        >
+          <p>После</p>
+          <img src={Arrow} alt="" style={{ rotate: "269deg" }} />
+        </button>
+
         {activeHourlyDay && (
           <div className={styles.sticky_overlay} ref={stickyOverlayRef}>
             <DetailsStickyLabels

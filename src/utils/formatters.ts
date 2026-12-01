@@ -98,11 +98,16 @@ export function shouldShowDash(min: number, max: number) {
  *
  * @param i - The zero-based index of the day in the forecast list.
  * @param weekend - The day of the week index (0 for Sunday through 6 for Saturday).
+ * @param dateKey - The Date form - "xxxx-xx-xx".
  * @returns An object containing `id` and boolean `data-detailed-*` attributes for styling hooks.
  */
-export function getDayItemAttributes(i: number, weekdayCode: number) {
+export function getDayItemAttributes(
+  i: number,
+  weekdayCode: number,
+  dateKey: string,
+) {
   return {
-    id: `day-${i}`,
+    id: `day-${dateKey}`,
     "data-detailed-today": i === TODAY,
     "data-detailed-tomorrow": i === TOMORROW,
     "data-detailed-midweek": i === MIDWEEK,
