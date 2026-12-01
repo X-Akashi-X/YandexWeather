@@ -115,7 +115,7 @@ const DetailsStickyHeaders = ({
           });
       });
     };
-  }, [measureHeaders, layoutKey, refreshKey]);
+  }, [measureHeaders, layoutKey, refreshKey, containerRefs, viewportRef]);
 
   useLayoutEffect(
     () => updateOverlayTranslate(swiperTranslateRef.current),

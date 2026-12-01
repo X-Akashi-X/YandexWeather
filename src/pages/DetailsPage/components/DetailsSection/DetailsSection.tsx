@@ -114,7 +114,16 @@ const DetailsSection = () => {
     observer.observe(windRow);
 
     return () => observer.disconnect();
-  }, [activeHourlyDay?.dateKey, width, activeTab]);
+  }, [
+    activeHourlyDay?.dateKey,
+    width,
+    activeTab,
+    roadRef,
+    stickyOverlayRef,
+    temperatureRowRef,
+    viewportRef,
+    windRef,
+  ]);
 
   const navigationState = location.state as { scrollToDay?: string | null };
 
