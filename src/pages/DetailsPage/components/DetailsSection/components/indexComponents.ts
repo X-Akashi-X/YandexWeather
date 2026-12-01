@@ -11,3 +11,4 @@ export { default as DetailsWeatherAndFeelings } from "./DetailsWeatherAndFeeling
 export { default as DetailsDaysGroup } from "./DetailsDaysGroup/DetailsDaysGroup";
 export { default as DetailsStickyLabels } from "./DetailsStickyLabels/DetailsStickyLabels";
 export { default as DetailsStickyHeaders } from "./DetailsStickyHeaders/DetailsStickyHeaders";
+export { default as DetailsPressureChart } from "./DetailsPressureChart/DetailsPressureChart";
