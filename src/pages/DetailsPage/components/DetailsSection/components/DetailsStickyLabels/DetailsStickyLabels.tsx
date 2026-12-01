@@ -9,7 +9,13 @@ import {
   DETAILS_TW_CHART_STEP,
 } from "@constants/components/details";
 
-const DetailsStickyLabels = ({ activeDay }: { activeDay: TwoWeekDayData }) => {
+const DetailsStickyLabels = ({
+  activeDay,
+  showRoadLabels,
+}: {
+  activeDay: TwoWeekDayData;
+  showRoadLabels: boolean;
+}) => {
   const roadSegments = useMemo(
     () => getRoadSegments(activeDay.fullHours),
     [activeDay.fullHours],
@@ -25,31 +31,32 @@ const DetailsStickyLabels = ({ activeDay }: { activeDay: TwoWeekDayData }) => {
         Ощущается
       </div>
 
-      {roadSegments.map((segment, index) => {
-        const nextSegment = roadSegments[index + 1];
+      {showRoadLabels &&
+        roadSegments.map((segment, index) => {
+          const nextSegment = roadSegments[index + 1];
 
-        const startX =
-          segment.startIndex * DETAILS_TW_CHART_STEP +
-          index * DETAILS_SEGMENT_OFFSET;
+          const startX =
+            segment.startIndex * DETAILS_TW_CHART_STEP +
+            index * DETAILS_SEGMENT_OFFSET;
 
-        const nextStartX = nextSegment
-          ? nextSegment.startIndex * DETAILS_TW_CHART_STEP +
-            (index + 1) * DETAILS_SEGMENT_OFFSET
-          : undefined;
+          const nextStartX = nextSegment
+            ? nextSegment.startIndex * DETAILS_TW_CHART_STEP +
+              (index + 1) * DETAILS_SEGMENT_OFFSET
+            : undefined;
 
-        return (
-          <div
-            className={styles.road_label}
-            key={`${segment.startIndex}-${segment.text}`}
-            data-first-segment={index === 0}
-            data-sticky-label
-            data-start-x={startX}
-            data-next-start-x={nextSegment ? nextStartX : undefined}
-          >
-            {segment.text}
-          </div>
-        );
-      })}
+          return (
+            <div
+              className={styles.road_label}
+              key={`${segment.startIndex}-${segment.text}`}
+              data-first-segment={index === 0}
+              data-sticky-label
+              data-start-x={startX}
+              data-next-start-x={nextSegment ? nextStartX : undefined}
+            >
+              {segment.text}
+            </div>
+          );
+        })}
 
       <div
         className={`${styles.between_label} ${styles.gusts_label}`}

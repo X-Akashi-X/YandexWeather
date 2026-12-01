@@ -32,16 +32,14 @@ const DetailsRide = ({
       viewportRef={viewportRef}
       width={width}
       headerContainerRefs={headerContainerRefs}
+      showRoadLabels={true}
     >
       <DetailsTimeline activeDay={activeHourlyDay} />
-
       <DetailsTimelineTemperature
         activeDay={activeHourlyDay}
         ref={temperatureRowRef}
       />
-
       <DetailsTimelineRoad activeDay={activeHourlyDay} ref={roadRef} />
-
       <DetailsTimelineFewType title="Видимость" ref={visibilityRef}>
         {activeHourlyDay.fullHours.map(
           ({ twoWeekHourlyVisibility, twoWeekHourlyTime }) => (
@@ -52,7 +50,6 @@ const DetailsRide = ({
           ),
         )}
       </DetailsTimelineFewType>
-
       <DetailsTimelineWind activeDay={activeHourlyDay} ref={windRef} />
     </DetailsContentSection>
   );

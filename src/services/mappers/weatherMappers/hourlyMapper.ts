@@ -166,6 +166,9 @@ export const twoWeekHourlyData = (dataForecast: ApiForecast) => {
         twoWeekHourlyWindDirectionText: getWindDirection(
           dataForecast.hourly.wind_direction_10m[hour],
         ),
+        twoWeekHourlyHumidity: Math.floor(
+          dataForecast.hourly.relative_humidity_2m[hour],
+        ),
         isPast: new Date(currentTime) < new Date(),
       };
     });

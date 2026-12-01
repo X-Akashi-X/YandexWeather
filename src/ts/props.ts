@@ -319,6 +319,15 @@ export type DetailsContentSectionProps = {
   viewportRef: React.RefObject<HTMLDivElement | null>;
   width: number;
   headerContainerRefs: React.RefObject<HTMLDivElement | null>[];
+  showRoadLabels?: boolean;
+};
+{
+  /*DetailsTimelineFewType*/
+}
+export type DetailsTimelineFewTypeProps = {
+  children: ReactNode;
+  title: string;
+  ref: React.RefObject<HTMLDivElement | null>;
 };
 {
   /*DetailsStickyHeaders*/

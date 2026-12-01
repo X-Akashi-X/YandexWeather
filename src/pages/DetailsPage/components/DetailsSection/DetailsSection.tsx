@@ -17,7 +17,7 @@ import {
   DETAILS_TW_CHART_STEP,
 } from "@constants/components/details";
 import { useDetailsRefs } from "@hooks/useDetailsRefs";
-import { DetailsRide } from "./indexTabs";
+import { DetailsRide, DetailsRunningSport } from "./indexTabs";
 
 /**
  * Displays the detailed weather forecast section for a specific time period.
@@ -74,46 +74,61 @@ const DetailsSection = () => {
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
-    const temperatureRow = temperatureRowRef.current;
-    const roadRow = roadRef.current;
-    const windRow = windRef.current;
     const overlay = stickyOverlayRef.current;
 
-    if (!viewport || !temperatureRow || !roadRow || !overlay || !windRow)
-      return;
+    if (!viewport || !overlay) return;
+
+    let frameId = 0;
 
     const updatePosition = () => {
       const viewportTop = viewport.getBoundingClientRect().top;
-      const temperatureRect = temperatureRow.getBoundingClientRect();
-      const roadRect = roadRow.getBoundingClientRect();
-      const windRect = windRow.getBoundingClientRect();
 
-      overlay.style.setProperty(
-        "--apparent-label-top",
-        `${temperatureRect.bottom - viewportTop - 58}px`,
-      );
+      const temperatureRect =
+        temperatureRowRef.current?.getBoundingClientRect();
+      const roadRect = roadRef.current?.getBoundingClientRect();
+      const windRect = windRef.current?.getBoundingClientRect();
 
-      overlay.style.setProperty(
-        "--road-label-top",
-        `${roadRect.top - viewportTop + (roadRect.height - 5) / 2}px`,
-      );
+      if (temperatureRect) {
+        overlay.style.setProperty(
+          "--apparent-label-top",
+          `${temperatureRect.bottom - viewportTop - 58}px`,
+        );
+      }
 
-      overlay.style.setProperty(
-        "--gusts-label-top",
-        `${windRect.top - viewportTop + (windRect.height + 50) / 2}px`,
-      );
+      if (roadRect) {
+        overlay.style.setProperty(
+          "--road-label-top",
+          `${roadRect.top - viewportTop + (roadRect.height - 5) / 2}px`,
+        );
+      }
+
+      if (windRect) {
+        overlay.style.setProperty(
+          "--gusts-label-top",
+          `${windRect.top - viewportTop + (windRect.height + 50) / 2}px`,
+        );
+      }
     };
 
-    updatePosition();
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(updatePosition);
+    };
 
     const observer = new ResizeObserver(updatePosition);
 
-    observer.observe(viewport);
-    observer.observe(temperatureRow);
-    observer.observe(roadRow);
-    observer.observe(windRow);
+    [
+      viewport,
+      temperatureRowRef.current,
+      roadRef.current,
+      windRef.current,
+    ].forEach((element) => {
+      if (element) observer.observe(element);
+    });
 
-    return () => observer.disconnect();
+    scheduleUpdate();
+
+    return () => (cancelAnimationFrame(frameId), observer.disconnect());
   }, [
     activeHourlyDay?.dateKey,
     width,
@@ -163,6 +178,14 @@ const DetailsSection = () => {
         <>
           {activeTab === "ride" && (
             <DetailsRide
+              dataHourly={dataHourly}
+              activeHourlyDay={activeHourlyDay}
+              width={width}
+              refs={detailsRefs}
+            />
+          )}
+          {activeTab === "runningSport" && (
+            <DetailsRunningSport
               dataHourly={dataHourly}
               activeHourlyDay={activeHourlyDay}
               width={width}

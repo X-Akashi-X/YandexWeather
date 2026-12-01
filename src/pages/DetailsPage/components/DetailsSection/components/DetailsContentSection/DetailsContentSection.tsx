@@ -23,6 +23,7 @@ const DetailsContentSection = ({
   viewportRef,
   width,
   headerContainerRefs,
+  showRoadLabels = false,
 }: DetailsContentSectionProps) => {
   const { activeTab } = useSelector((state: RootState) => state.details);
   const activeHourlyData = dataHourly && activeHourlyDay;
@@ -133,7 +134,10 @@ const DetailsContentSection = ({
         </Swiper>
         {activeHourlyDay && (
           <div className={styles.sticky_overlay} ref={stickyOverlayRef}>
-            <DetailsStickyLabels activeDay={activeHourlyDay} />
+            <DetailsStickyLabels
+              activeDay={activeHourlyDay}
+              showRoadLabels={showRoadLabels}
+            />
 
             <DetailsStickyHeaders
               containerRefs={headerContainerRefs}
