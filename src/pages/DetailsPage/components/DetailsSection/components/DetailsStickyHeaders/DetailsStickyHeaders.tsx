@@ -1,6 +1,6 @@
 import type { DetailsStickyHeadersProps } from "@ts/props";
 import styles from "./detailsStickyHeaders.module.scss";
-import { useLayoutEffect, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 import type { StickyHeader } from "@ts/weather";
 
 const DetailsStickyHeaders = ({
@@ -9,58 +9,76 @@ const DetailsStickyHeaders = ({
   swiperTranslateRef,
   updateOverlayTranslate,
   refreshKey,
+  layoutKey,
 }: DetailsStickyHeadersProps) => {
   const [headers, setHeaders] = useState<StickyHeader[]>([]);
 
-  useLayoutEffect(() => {
+  const measureHeaders = useCallback(() => {
     const viewport = viewportRef.current;
 
     if (!viewport) return;
 
-    const measureHeaders = () => {
-      const viewportRect = viewport.getBoundingClientRect();
-      const translate = swiperTranslateRef.current;
+    const viewportRect = viewport.getBoundingClientRect();
+    const translate = swiperTranslateRef.current;
 
-      const nextHeaders = containerRefs.flatMap((container, index) => {
-        const heading = container.current?.querySelector("h3");
-        const text = heading?.textContent?.trim();
+    const nextHeaders = containerRefs.flatMap((container, index) => {
+      const heading = container.current?.querySelector("h3");
+      const text = heading?.textContent?.trim();
 
-        if (!heading || !text) return [];
+      if (!heading || !text) return [];
 
-        heading.dataset.stickySource = "true";
+      heading.dataset.stickySource = "true";
 
-        const rect = heading.getBoundingClientRect();
+      const rect = heading.getBoundingClientRect();
 
-        const headerOffsetX = index === 0 ? 19 : 10;
+      const headerOffsetX = index === 0 ? 19 : 10;
 
-        return [
-          {
-            id: index,
-            text,
-            startX: rect.left - viewportRect.left - translate + headerOffsetX,
-            top: rect.top - viewportRect.top,
-          },
-        ];
-      });
+      return [
+        {
+          id: index,
+          text,
+          startX: rect.left - viewportRect.left - translate + headerOffsetX,
+          top: rect.top - viewportRect.top,
+        },
+      ];
+    });
 
-      setHeaders((current) => {
-        const isEqual =
-          current.length === nextHeaders.length &&
-          current.every((header, i) => {
-            const next = nextHeaders[i];
+    setHeaders((current) => {
+      const isEqual =
+        current.length === nextHeaders.length &&
+        current.every((header, i) => {
+          const next = nextHeaders[i];
 
-            return (
-              header.top === next.top &&
-              header.startX === next.startX &&
-              header.text === next.text
-            );
-          });
+          return (
+            header.top === next.top &&
+            header.startX === next.startX &&
+            header.text === next.text
+          );
+        });
 
-        return isEqual ? current : nextHeaders;
+      return isEqual ? current : nextHeaders;
+    });
+  }, [containerRefs, viewportRef, swiperTranslateRef]);
+
+  useLayoutEffect(() => {
+    let animationFrameId: number | null = null;
+
+    const scheduleMeasure = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
+
+      animationFrameId = requestAnimationFrame(() => {
+        animationFrameId = null;
+        measureHeaders();
       });
     };
 
-    measureHeaders();
+    scheduleMeasure();
+
+    const viewport = viewportRef.current;
+
+    if (!viewport) return;
 
     const resizeObserver = new ResizeObserver(measureHeaders);
 
@@ -97,7 +115,7 @@ const DetailsStickyHeaders = ({
           });
       });
     };
-  }, [containerRefs, viewportRef, swiperTranslateRef, refreshKey]);
+  }, [measureHeaders, layoutKey, refreshKey]);
 
   useLayoutEffect(
     () => updateOverlayTranslate(swiperTranslateRef.current),

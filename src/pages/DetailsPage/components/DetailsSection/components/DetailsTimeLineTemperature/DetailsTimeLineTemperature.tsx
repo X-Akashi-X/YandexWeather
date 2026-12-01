@@ -3,11 +3,13 @@ import styles from "./detailsTimelineTemperature.module.scss";
 
 const DetailsTimelineTemperature = ({
   activeDay,
+  ref,
 }: {
   activeDay: TwoWeekDayData;
+  ref: React.RefObject<HTMLDivElement | null>;
 }) => {
   return (
-    <div className={styles.main_wrapper}>
+    <div className={styles.main_wrapper} ref={ref}>
       {activeDay.fullHours.map(
         ({
           twoWeekHourlyWeatherEffect,

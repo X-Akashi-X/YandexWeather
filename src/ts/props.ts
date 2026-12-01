@@ -12,6 +12,7 @@ import type {
 } from "./weather";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import type { selectVisibleHourlyDays } from "@store/selectors/detailsSelectors";
+import type { useDetailsRefs } from "@hooks/useDetailsRefs";
 {
   /*DetailedForecast*/
 }
@@ -328,4 +329,17 @@ export type DetailsStickyHeadersProps = {
   swiperTranslateRef: React.RefObject<number>;
   updateOverlayTranslate: (translate: number) => void;
   refreshKey: unknown;
+  layoutKey: string | number;
+};
+{
+  /*DetailsTabs*/
+}
+export type DetailsTabsProps = {
+  dataHourly: {
+    dataPeriod: TwoWeekDayData[];
+    periodTitle: string;
+  } | null;
+  activeHourlyDay: TwoWeekDayData;
+  width: number;
+  refs: ReturnType<typeof useDetailsRefs>;
 };

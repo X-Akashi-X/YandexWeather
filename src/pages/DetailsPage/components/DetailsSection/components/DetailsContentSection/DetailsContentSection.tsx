@@ -3,7 +3,7 @@ import { FreeMode } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
 import styles from "./detailsContentSection.module.scss";
 import { DEFAULT_STICKY_LEFT } from "@constants/components/details";
-import { useCallback, useRef } from "react";
+import { useCallback, useLayoutEffect, useRef } from "react";
 import type { DetailsContentSectionProps } from "@ts/props";
 import {
   DetailsDaysGroup,
@@ -12,6 +12,8 @@ import {
   DetailsStickyLabels,
   DetailsWeatherAndFeelings,
 } from "../indexComponents";
+import { useSelector } from "react-redux";
+import type { RootState } from "@store/store";
 
 const DetailsContentSection = ({
   children,
@@ -22,6 +24,7 @@ const DetailsContentSection = ({
   width,
   headerContainerRefs,
 }: DetailsContentSectionProps) => {
+  const { activeTab } = useSelector((state: RootState) => state.details);
   const activeHourlyData = dataHourly && activeHourlyDay;
 
   const swiperTranslateRef = useRef(0);
@@ -70,6 +73,40 @@ const DetailsContentSection = ({
     [updateOverlayTranslate],
   );
 
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+
+    if (!viewport) return;
+
+    let frameId: number;
+
+    const updatePosition = () => {
+      if (!viewport.clientWidth || !viewport.clientHeight) return;
+      cancelAnimationFrame(frameId);
+
+      frameId = requestAnimationFrame(() => {
+        updateOverlayTranslate(swiperTranslateRef.current);
+      });
+    };
+
+    updatePosition();
+
+    const observer = new ResizeObserver(updatePosition);
+
+    observer.observe(viewport);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      observer.disconnect();
+    };
+  }, [
+    activeTab,
+    activeHourlyDay.dateKey,
+    updateOverlayTranslate,
+    viewportRef,
+    swiperTranslateRef,
+  ]);
+
   return (
     <section className={styles.section_wrapper}>
       {activeHourlyData && (
@@ -104,6 +141,7 @@ const DetailsContentSection = ({
               swiperTranslateRef={swiperTranslateRef}
               updateOverlayTranslate={updateOverlayTranslate}
               refreshKey={activeHourlyDay}
+              layoutKey={activeTab}
             />
           </div>
         )}

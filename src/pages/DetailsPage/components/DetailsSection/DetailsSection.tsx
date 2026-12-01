@@ -2,12 +2,11 @@ import styles from "./detailsSection.module.scss";
 import DetailedForecast from "@components/DetailedForecast/DetailedForecast";
 import useServices from "@services/useServices";
 import type { RootState } from "@store/store";
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { Navigate, useLocation, useParams } from "react-router";
 import DetailsDateAndTabs from "./components/DetailsDateAndTabs/DetailsDateAndTabs";
 import { isDetailsPeriod } from "@ts/weather";
-import DetailsContentSection from "./components/DetailsContentSection/DetailsContentSection";
 import {
   selectActiveHourlyDay,
   selectVisibleAdvancedDays,
@@ -17,13 +16,8 @@ import {
   DETAILS_ROW_PADDING_X,
   DETAILS_TW_CHART_STEP,
 } from "@constants/components/details";
-import {
-  DetailsTimeline,
-  DetailsTimelineRoad,
-  DetailsTimelineFewType,
-  DetailsTimelineWind,
-} from "./components/indexComponents";
-import DetailsTimelineTemperature from "./components/DetailsTimelineTemperature/DetailsTimelineTemperature";
+import { useDetailsRefs } from "@hooks/useDetailsRefs";
+import { DetailsRide } from "./indexTabs";
 
 /**
  * Displays the detailed weather forecast section for a specific time period.
@@ -69,21 +63,14 @@ const DetailsSection = () => {
     }),
   );
 
-  const stickyOverlayRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const temperatureRowRef = useRef<HTMLDivElement>(null);
-  const roadRef = useRef<HTMLDivElement>(null);
-  const visibilityRef = useRef<HTMLDivElement>(null);
-  const windRef = useRef<HTMLDivElement>(null);
-
-  const headerContainerRefs = useMemo(
-    () => [roadRef, visibilityRef, windRef],
-    [],
-  );
-
   const width =
     (activeHourlyDay?.fullHours.length ?? 1) * DETAILS_TW_CHART_STEP +
     DETAILS_ROW_PADDING_X * 2;
+
+  const detailsRefs = useDetailsRefs();
+
+  const { viewportRef, temperatureRowRef, roadRef, windRef, stickyOverlayRef } =
+    detailsRefs;
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
@@ -127,7 +114,7 @@ const DetailsSection = () => {
     observer.observe(windRow);
 
     return () => observer.disconnect();
-  }, [activeHourlyDay?.dateKey, width]);
+  }, [activeHourlyDay?.dateKey, width, activeTab]);
 
   const navigationState = location.state as { scrollToDay?: string | null };
 
@@ -163,44 +150,17 @@ const DetailsSection = () => {
         <DetailedForecast data={visibleAdvancedDays} />
       )}
 
-      {activeTab === "ride" && activeHourlyDay && (
-        <DetailsContentSection
-          dataHourly={dataHourly}
-          activeHourlyDay={activeHourlyDay}
-          stickyOverlayRef={stickyOverlayRef}
-          viewportRef={viewportRef}
-          width={width}
-          headerContainerRefs={headerContainerRefs}
-        >
-          <DetailsTimeline activeDay={activeHourlyDay} />
-
-          <div ref={temperatureRowRef}>
-            <DetailsTimelineTemperature activeDay={activeHourlyDay} />
-          </div>
-
-          <div ref={roadRef}>
-            <DetailsTimelineRoad activeDay={activeHourlyDay} />
-          </div>
-
-          <div ref={visibilityRef}>
-            <DetailsTimelineFewType title="Видимость">
-              {activeHourlyDay.fullHours.map(
-                ({ twoWeekHourlyVisibility, twoWeekHourlyTime }) => (
-                  <p key={twoWeekHourlyTime}>
-                    {twoWeekHourlyVisibility >= 10
-                      ? ">10"
-                      : twoWeekHourlyVisibility}
-                    км
-                  </p>
-                ),
-              )}
-            </DetailsTimelineFewType>
-          </div>
-
-          <div ref={windRef}>
-            <DetailsTimelineWind activeDay={activeHourlyDay} />
-          </div>
-        </DetailsContentSection>
+      {activeHourlyDay && (
+        <>
+          {activeTab === "ride" && (
+            <DetailsRide
+              dataHourly={dataHourly}
+              activeHourlyDay={activeHourlyDay}
+              width={width}
+              refs={detailsRefs}
+            />
+          )}
+        </>
       )}
     </section>
   );

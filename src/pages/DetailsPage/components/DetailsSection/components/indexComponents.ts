@@ -4,6 +4,7 @@ export { default as DetailsContentSection } from "./DetailsContentSection/Detail
 export { default as DetailsTimeline } from "./DetailsTimeline/DetailsTimeline";
 export { default as DetailsTimelineRoad } from "./DetailsTimelineRoad/DetailsTimelineRoad";
 export { default as DetailsTimelineFewType } from "./DetailsTimelineFewType/DetailsTimelineFewType";
+export { default as DetailsTimelineTemperature } from "./DetailsTimelineTemperature/DetailsTimelineTemperature";
 export { default as DetailsTimelineWind } from "./DetailsTimelineWind/DetailsTimelineWind";
 export { default as DetailsGeneralInfo } from "./DetailsGeneralInfo/DetailsGeneralInfo";
 export { default as DetailsWeatherAndFeelings } from "./DetailsWeatherAndFeelings/DetailsWeatherAndFeelings";

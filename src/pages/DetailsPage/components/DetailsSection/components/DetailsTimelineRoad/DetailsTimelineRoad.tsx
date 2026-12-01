@@ -4,14 +4,20 @@ import { useMemo } from "react";
 import { getRoadSegments } from "@utils/formatters";
 import { DETAILS_TW_CHART_STEP } from "@constants/components/details";
 
-const DetailsTimelineRoad = ({ activeDay }: { activeDay: TwoWeekDayData }) => {
+const DetailsTimelineRoad = ({
+  activeDay,
+  ref,
+}: {
+  activeDay: TwoWeekDayData;
+  ref: React.RefObject<HTMLDivElement | null>;
+}) => {
   const roadSegments = useMemo(
     () => getRoadSegments(activeDay.fullHours),
     [activeDay.fullHours],
   );
 
   return (
-    <div className={styles.main_wrapper}>
+    <div className={styles.main_wrapper} ref={ref}>
       <h3>Состояние дороги</h3>
       <div className={styles.segments_wrapper}>
         {roadSegments.map((segment, i) => {

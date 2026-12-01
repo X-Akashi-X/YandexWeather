@@ -9,7 +9,7 @@ export const detailsTabs = [
   },
   {
     title: "Лёгкая атлетика",
-    id: "RunningSport",
+    id: "runningSport",
   },
   {
     title: "Сад и огород",
