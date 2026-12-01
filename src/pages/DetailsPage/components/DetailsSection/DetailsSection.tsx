@@ -22,6 +22,7 @@ import {
   DetailsGarden,
   DetailsRide,
   DetailsRunningSport,
+  DetailsWaterSport,
 } from "./indexTabs";
 
 /**
@@ -207,6 +208,14 @@ const DetailsSection = () => {
           )}
           {activeTab === "fishing" && (
             <DetailsFishing
+              dataHourly={dataHourly}
+              activeHourlyDay={activeHourlyDay}
+              width={width}
+              refs={detailsRefs}
+            />
+          )}
+          {activeTab === "waterSport" && (
+            <DetailsWaterSport
               dataHourly={dataHourly}
               activeHourlyDay={activeHourlyDay}
               width={width}
