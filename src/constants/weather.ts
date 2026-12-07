@@ -120,12 +120,10 @@ export const DEFAULT_YESTERDAY = {
 
 export const DEFAULT_TWO_WEEK_HOURLY: {
   threeDays: TwoWeekDayData[];
-  sixDays: TwoWeekDayData[];
   tenDays: TwoWeekDayData[];
   twoWeeks: TwoWeekDayData[];
 } = {
   threeDays: [],
-  sixDays: [],
   tenDays: [],
   twoWeeks: [],
 };

@@ -343,11 +343,12 @@ export type DetailsStickyHeadersProps = {
 {
   /*DetailsTabs*/
 }
+type DetailsGetDetailsDaysProps = {
+  dataPeriod: TwoWeekDayData[];
+  periodTitle: string;
+};
 export type DetailsTabsProps = {
-  dataHourly: {
-    dataPeriod: TwoWeekDayData[];
-    periodTitle: string;
-  } | null;
+  dataHourly: DetailsGetDetailsDaysProps | null;
   activeHourlyDay: TwoWeekDayData;
   width: number;
   refs: ReturnType<typeof useDetailsRefs>;

@@ -244,11 +244,10 @@ export const twoWeekHourlyData = (dataForecast: ApiForecast) => {
   });
 
   const threeDays = finalDaysData.slice(0, 3);
-  const sixDays = finalDaysData.slice(0, 6);
   const tenDays = finalDaysData.slice(0, 10);
   const twoWeeks = finalDaysData.slice(0, 14);
 
-  return { threeDays, sixDays, tenDays, twoWeeks };
+  return { threeDays, tenDays, twoWeeks };
 };
 
 /**
