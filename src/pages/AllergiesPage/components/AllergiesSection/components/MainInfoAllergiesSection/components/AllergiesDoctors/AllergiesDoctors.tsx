@@ -12,7 +12,7 @@ const AllergiesDoctors = () => {
           <h3>Отвечают врачи</h3>
           <p className={styles.university}>Сеченовского Университета</p>
         </div>
-        <img src={Logo} alt="" />
+        <img src={Logo} alt="logo" />
       </div>
       <Swiper
         modules={[Navigation, FreeMode]}

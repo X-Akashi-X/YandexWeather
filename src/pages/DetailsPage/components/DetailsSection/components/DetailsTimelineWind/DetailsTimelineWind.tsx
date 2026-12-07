@@ -29,7 +29,7 @@ const DetailsTimelineWind = ({
                   style={{
                     transform: `rotate(${twoWeekHourlyWindDirection}deg)`,
                   }}
-                  alt=""
+                  alt="arrow"
                 />
                 <p>{twoWeekHourlyWindDirectionText}</p>
               </div>

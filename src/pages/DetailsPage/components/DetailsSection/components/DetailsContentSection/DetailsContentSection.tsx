@@ -174,7 +174,7 @@ const DetailsContentSection = ({
           onClick={() => scroll(-1)}
           disabled={isStart}
         >
-          <img src={Arrow} alt="" style={{ rotate: "89deg" }} />
+          <img src={Arrow} alt="arrow" style={{ rotate: "89deg" }} />
           <p>До</p>
         </button>
 
@@ -211,7 +211,7 @@ const DetailsContentSection = ({
           disabled={isEnd}
         >
           <p>После</p>
-          <img src={Arrow} alt="" style={{ rotate: "269deg" }} />
+          <img src={Arrow} alt="arrow" style={{ rotate: "269deg" }} />
         </button>
 
         {activeHourlyDay && (

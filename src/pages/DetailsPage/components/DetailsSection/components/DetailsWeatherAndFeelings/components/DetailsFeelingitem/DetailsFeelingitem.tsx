@@ -27,7 +27,7 @@ const DetailsFeelingitem = ({ data }: roadFeelingItemsObjectRef) => {
           <p>{text}</p>
         </div>
       </div>
-      <img src={Arrow} alt="" className={styles.arrow} />
+      <img src={Arrow} alt="arrow" className={styles.arrow} />
     </Link>
   );
 };

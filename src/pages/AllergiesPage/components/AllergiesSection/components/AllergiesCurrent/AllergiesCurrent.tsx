@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import type { RootState } from "@store/store";
 import HomeTabletButton from "@components/HomeTabletButton/HomeTabletButton";
+import { getRandomInteger } from "@utils/formatters";
 
 /**
  * Displays the current pollen activity level, top active allergens, and a simulated count
@@ -27,10 +28,7 @@ const AllergiesCurrentData = () => {
     const randomAllergics =
       maxAllergicsCount === minAllergicsCount
         ? minAllergicsCount
-        : Math.round(
-            Math.random() * (maxAllergicsCount - minAllergicsCount + 1) +
-              minAllergicsCount,
-          );
+        : getRandomInteger(minAllergicsCount, maxAllergicsCount);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setAllergics(randomAllergics);
   }, [cityUrl, maxAllergicsCount, minAllergicsCount]);

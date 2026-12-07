@@ -23,14 +23,14 @@ const UVIndexCurrentDetails = ({ active }: { active: TwoWeekDayData }) => {
         </p>
         <div className={styles.attributes}>
           {active?.twoWeekUVCategory.attributeImgs.map((img) => (
-            <img src={img} alt="" key={img} />
+            <img src={img} alt="protect" key={img} />
           ))}
         </div>
       </div>
       <img
         className={styles.category_img}
         src={active?.twoWeekUVCategory.imgUV}
-        alt=""
+        alt="category"
       />
     </div>
   );

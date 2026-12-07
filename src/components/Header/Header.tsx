@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import Arrow from "@assets/icons/arrowMore.svg";
-import { Clear, Favorite, Logo, Menu, Search, Setting, Teg, Tracker } from ".";
+import { Clear, Favorite, Logo, Menu, Search, Setting, Tag, Tracker } from ".";
 import SettingsDropdown from "./components/SettingsDropdown/SettingsDropdown";
 import { navLinks } from "./config";
 import MenuDropdown from "./components/MenuDropdown/MenuDropdown";
@@ -69,7 +69,7 @@ const Header = () => {
             <img src={Logo} alt="Перейти на главную яндекса" />
           </a>
           <Link to="/">
-            <img src={Teg} alt="Перейти на главную яндекс.погода" />
+            <img src={Tag} alt="Перейти на главную яндекс.погода" />
           </Link>
         </div>
         <nav className={styles.nav_container}>

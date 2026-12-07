@@ -10,7 +10,7 @@ const AllergiesMap = () => {
     <section className={styles.section_wrapper}>
       <div className={styles.main_container} ref={mapContainer}></div>
       <Link className={styles.big_map_link} to="/">
-        <img src={Arrows} alt="" />
+        <img src={Arrows} alt="arrow" />
       </Link>
     </section>
   );

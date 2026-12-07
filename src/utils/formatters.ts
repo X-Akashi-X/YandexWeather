@@ -352,3 +352,17 @@ export const getRoadSegments = (hours: TwoWeekHourlyItem[]) => {
     return segments;
   }, []);
 };
+
+/**
+ * Generates a random integer within the specified range `[min, max]`.
+ *
+ * Note: Uses `Math.round()`, which can occasionally produce `max + 1`
+ * and slightly skew the probability distribution at the range boundaries.
+ *
+ * @param min - The lower bound of the range.
+ * @param max - The upper bound of the range.
+ * @returns A random integer between `min` and `max`.
+ */
+export const getRandomInteger = (min: number, max: number) => {
+  return Math.round(Math.random() * (max - min + 1) + min);
+};

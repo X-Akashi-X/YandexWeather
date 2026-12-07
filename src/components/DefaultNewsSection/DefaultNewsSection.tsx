@@ -8,7 +8,7 @@ const DefaultNewsSection = ({ news }: { news: MockNewsDefault[] }) => {
       <div className={styles.news_wrapper}>
         {news.map(({ cover_img, title, id }) => (
           <div className={styles.item_wrapper} key={id}>
-            <img src={cover_img} alt="" />
+            <img src={cover_img} alt="cover_news" />
             <p className={styles.news_title}>{title}</p>
           </div>
         ))}

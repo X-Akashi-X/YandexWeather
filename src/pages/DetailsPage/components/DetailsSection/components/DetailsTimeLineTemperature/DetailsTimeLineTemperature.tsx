@@ -19,7 +19,7 @@ const DetailsTimelineTemperature = ({
         }) => (
           <div className={styles.item_wrapper} key={twoWeekHourlyTime}>
             <div className={styles.effect_wrapper}>
-              <img src={twoWeekHourlyWeatherEffect} alt="" />
+              <img src={twoWeekHourlyWeatherEffect} alt="weatherEffect" />
               <p>{twoWeekHourlyTemperature}°</p>
             </div>
             <p className={styles.apparent}>
