@@ -2,7 +2,7 @@
   /*Header*/
 }
 import Logo from "@assets/icons/yandexLogo.svg";
-import Teg from "@assets/icons/yandexTeg.svg";
+import Tag from "@assets/icons/yandexTag.svg";
 import Favorite from "@assets/icons/header/favoriteIcon.svg";
 import Tracker from "@assets/icons/header/trackerIcon.svg";
 import Setting from "@assets/icons/header/settingIcon.svg";
@@ -21,7 +21,7 @@ import TG from "@assets/icons/header/settingsDropdown/tgIcon.svg";
 
 export {
   Logo,
-  Teg,
+  Tag,
   Favorite,
   Tracker,
   Setting,

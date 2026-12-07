@@ -1,0 +1,14 @@
+export { default as DetailsDateAndTabs } from "./DetailsDateAndTabs/DetailsDateAndTabs";
+export { default as DetailedForecast } from "@components/DetailedForecast/DetailedForecast";
+export { default as DetailsContentSection } from "./DetailsContentSection/DetailsContentSection";
+export { default as DetailsTimeline } from "./DetailsTimeline/DetailsTimeline";
+export { default as DetailsTimelineRoad } from "./DetailsTimelineRoad/DetailsTimelineRoad";
+export { default as DetailsTimelineFewType } from "./DetailsTimelineFewType/DetailsTimelineFewType";
+export { default as DetailsTimelineTemperature } from "./DetailsTimelineTemperature/DetailsTimelineTemperature";
+export { default as DetailsTimelineWind } from "./DetailsTimelineWind/DetailsTimelineWind";
+export { default as DetailsGeneralInfo } from "./DetailsGeneralInfo/DetailsGeneralInfo";
+export { default as DetailsWeatherAndFeelings } from "./DetailsWeatherAndFeelings/DetailsWeatherAndFeelings";
+export { default as DetailsDaysGroup } from "./DetailsDaysGroup/DetailsDaysGroup";
+export { default as DetailsStickyLabels } from "./DetailsStickyLabels/DetailsStickyLabels";
+export { default as DetailsStickyHeaders } from "./DetailsStickyHeaders/DetailsStickyHeaders";
+export { default as DetailsPressureChart } from "./DetailsPressureChart/DetailsPressureChart";

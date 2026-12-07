@@ -42,7 +42,7 @@ const PressureDays = ({ active, setActive }: PressureStateActive) => {
                   day: "numeric",
                   month: "long",
                 },
-                fallback: getDayItemDayLabel(i, formatedDate),
+                fallback: getDayItemDayLabel(formatedDate),
               })}
             </p>
           </SwiperSlide>

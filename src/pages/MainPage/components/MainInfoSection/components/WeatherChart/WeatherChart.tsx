@@ -55,7 +55,8 @@ const WeatherChart = () => {
                 ) => {
                   return (
                     <Link
-                      to="/"
+                      to="details/10-day-weather"
+                      state={{ scrollToDay: tenDaysDateKey }}
                       className={styles.day_wrapper}
                       key={tenDaysDateKey}
                     >

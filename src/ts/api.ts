@@ -25,6 +25,10 @@ type ForecastHourly = {
   surface_pressure: number[];
   relative_humidity_2m: number[];
   uv_index: number[];
+  precipitation: number[];
+  visibility: number[];
+  wind_gusts_10m: number[];
+  soil_temperature_0cm: number[];
 };
 
 type ForecastDaily = {
@@ -46,8 +50,8 @@ type ForecastDaily = {
   wind_gusts_10m_max: number[];
   wind_direction_10m_dominant: number[];
   uv_index_max: number[];
-  sunset: number[];
-  sunrise: number[];
+  sunset: string[];
+  sunrise: string[];
   wind_speed_10m_mean: number[];
   wind_gusts_10m_mean: number[];
   moonset: string[];

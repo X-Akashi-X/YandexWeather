@@ -1,0 +1,33 @@
+.between_label {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  will-change: transform;
+  z-index: 2;
+  color: $color-light-grey;
+  font-size: 15px;
+  &.apparent_label {
+    top: var(--apparent-label-top);
+  }
+  &.gusts_label {
+    top: var(--gusts-label-top);
+  }
+}
+
+.road_label {
+  position: absolute;
+  left: 0;
+  top: var(--road-label-top);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: max-content;
+  padding: 4px 14px; 
+  border-radius: $default-radius;
+  white-space: nowrap;
+  will-change: transform;
+  z-index: 2;
+  &[data-first-segment="true"] {
+    padding-left: 4px;
+  }
+}

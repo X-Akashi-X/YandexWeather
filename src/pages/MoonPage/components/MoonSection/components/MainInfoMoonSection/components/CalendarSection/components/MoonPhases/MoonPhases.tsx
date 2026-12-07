@@ -10,7 +10,7 @@ const MoonPhases = ({ month }: { month: MonthlyDailyData }) => {
             className={`${styles.phase_item} ${isToday ? styles.active : ""}`}
             key={firstDay}
           >
-            <img src={moonPhase.icon} alt="" />
+            <img src={moonPhase.icon} alt="moonPhase" />
             <p className={styles.phase}>{moonPhase.text}</p>
             <p className={styles.dates}>
               {firstDay === lastDay

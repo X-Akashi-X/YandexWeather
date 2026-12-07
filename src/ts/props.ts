@@ -3,15 +3,24 @@ import type {
   getMoonPhase,
 } from "@utils/categories/categories";
 import type {
+  AdvancedDayItem,
+  DetailedForecastPeriod,
   MonthlyDailyData,
   MonthlyMoonPhaseGroup,
   PeriodAverages,
   TwoWeekDayData,
 } from "./weather";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
+import type { selectVisibleHourlyDays } from "@store/selectors/detailsSelectors";
+import type { useDetailsRefs } from "@hooks/useDetailsRefs";
 {
   /*DetailedForecast*/
 }
+export type DetailedForecastProps = {
+  data: AdvancedDayItem[] | DetailedForecastPeriod;
+  isTo?: boolean;
+};
+
 type TimeOfDayItems = {
   timeOfDay: string;
   temp: string;
@@ -69,7 +78,7 @@ export type TodayFeelingSlides = {
   todayMoonPhase: ReturnType<typeof getMoonPhase>;
 };
 
-type FeelingSlidesItems = {
+type FeelingItems = {
   img?: string;
   category?: ReturnType<typeof defaultCategoryType>;
   title: string;
@@ -79,8 +88,8 @@ type FeelingSlidesItems = {
   link: string;
 };
 
-export type FeelingSlidesItemsObject = {
-  data: FeelingSlidesItems;
+export type roadFeelingItemsObjectRef = {
+  data: FeelingItems;
 };
 {
   /*WeekStatus*/
@@ -298,4 +307,48 @@ export type UVIndexStateActive = {
   active?: TwoWeekDayData | null;
   setActive?: Dispatch<SetStateAction<string | null>>;
   activeDateKey?: string | null;
+};
+{
+  /*DetailsContentSection*/
+}
+export type DetailsContentSectionProps = {
+  children: ReactNode;
+  dataHourly: ReturnType<typeof selectVisibleHourlyDays>;
+  activeHourlyDay: TwoWeekDayData;
+  stickyOverlayRef: React.RefObject<HTMLDivElement | null>;
+  viewportRef: React.RefObject<HTMLDivElement | null>;
+  width: number;
+  headerContainerRefs: React.RefObject<HTMLDivElement | null>[];
+  showRoadLabels?: boolean;
+};
+{
+  /*DetailsTimelineFewType*/
+}
+export type DetailsTimelineFewTypeProps = {
+  children: ReactNode;
+  title: string;
+  ref: React.RefObject<HTMLDivElement | null>;
+};
+{
+  /*DetailsStickyHeaders*/
+}
+export type DetailsStickyHeadersProps = {
+  containerRefs: React.RefObject<HTMLDivElement | null>[];
+  viewportRef: React.RefObject<HTMLDivElement | null>;
+  swiperTranslateRef: React.RefObject<number>;
+  updateOverlayTranslate: (translate: number) => void;
+  refreshKey: unknown;
+  layoutKey: string | number;
+};
+{
+  /*DetailsTabs*/
+}
+export type DetailsTabsProps = {
+  dataHourly: {
+    dataPeriod: TwoWeekDayData[];
+    periodTitle: string;
+  } | null;
+  activeHourlyDay: TwoWeekDayData;
+  width: number;
+  refs: ReturnType<typeof useDetailsRefs>;
 };

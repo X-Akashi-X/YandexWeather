@@ -11,10 +11,6 @@
   &:hover {
     box-shadow: $button-shadow-hovered;
   }
-  @media (max-width: $tablet-screen) {
-    flex-direction: column;
-    align-items: start;
-  }
   transition: all 0.2s ease-in-out;
   .category_wrapper {
     display: flex;

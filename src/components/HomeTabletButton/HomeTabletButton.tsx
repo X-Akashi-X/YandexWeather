@@ -1,7 +1,7 @@
 import styles from "./homeTabletButton.module.scss";
 import { Link } from "react-router-dom";
 import Logo from "@assets/icons/yandexLogo.svg";
-import Teg from "@assets/icons/yandexTeg.svg";
+import Tag from "@assets/icons/yandexTag.svg";
 import type React from "react";
 
 const HomeTabletButton = ({ style }: { style: React.CSSProperties }) => {
@@ -11,7 +11,7 @@ const HomeTabletButton = ({ style }: { style: React.CSSProperties }) => {
         <img src={Logo} alt="Перейти на главную яндекса" />
       </a>
       <Link to="/">
-        <img src={Teg} alt="Перейти на главную яндекс.погода" />
+        <img src={Tag} alt="Перейти на главную яндекс.погода" />
       </Link>
     </div>
   );

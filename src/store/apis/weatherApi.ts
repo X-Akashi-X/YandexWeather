@@ -1,84 +1,13 @@
+import {
+  AIR_QUALITY_CURRENT_FIELDS,
+  AIR_QUALITY_HOURLY_FIELDS,
+  ARCHIVE_DAILY_FIELDS,
+  FORECAST_CURRENT_FIELDS,
+  FORECAST_DAILY_FIELDS,
+  FORECAST_HOURLY_FIELDS,
+} from "@constants/api";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { ApiAirQuality, ApiArhive, ApiForecast } from "@ts/api";
-
-const FORECAST_DAILY_FIELDS = [
-  "relative_humidity_2m_mean",
-  "surface_pressure_mean",
-  "daylight_duration",
-  "moon_phase",
-  "relative_humidity_2m_max",
-  "relative_humidity_2m_min",
-  "surface_pressure_max",
-  "surface_pressure_min",
-  "wind_speed_10m_min",
-  "temperature_2m_max",
-  "temperature_2m_min",
-  "temperature_2m_mean",
-  "weather_code",
-  "precipitation_probability_max",
-  "wind_speed_10m_max",
-  "wind_gusts_10m_max",
-  "wind_direction_10m_dominant",
-  "uv_index_max",
-  "sunrise",
-  "sunset",
-  "wind_speed_10m_mean",
-  "wind_gusts_10m_mean",
-  "moonset",
-  "moonrise",
-].join(",");
-
-const FORECAST_HOURLY_FIELDS = [
-  "temperature_2m",
-  "weather_code",
-  "precipitation_probability",
-  "apparent_temperature",
-  "wind_speed_10m",
-  "wind_direction_10m",
-  "relative_humidity_2m",
-  "surface_pressure",
-  "uv_index",
-].join(",");
-
-const FORECAST_CURRENT_FIELDS = [
-  "surface_pressure",
-  "temperature_2m",
-  "relative_humidity_2m",
-  "apparent_temperature",
-  "wind_speed_10m",
-  "wind_direction_10m",
-  "wind_gusts_10m",
-  "precipitation",
-  "weather_code",
-].join(",");
-
-const AIR_QUALITY_CURRENT_FIELDS = [
-  "uv_index",
-  "birch_pollen",
-  "alder_pollen",
-  "grass_pollen",
-  "mugwort_pollen",
-  "olive_pollen",
-  "ragweed_pollen",
-].join(",");
-
-const AIR_QUALITY_HOURLY_FIELDS = [
-  "uv_index",
-  "birch_pollen",
-  "alder_pollen",
-  "grass_pollen",
-  "mugwort_pollen",
-  "olive_pollen",
-  "ragweed_pollen",
-].join(",");
-
-const ARCHIVE_DAILY_FIELDS = [
-  "temperature_2m_mean",
-  "weather_code",
-  "moon_phase",
-  "moonset",
-  "moonrise",
-].join(",");
 
 export const weatherApi = createApi({
   reducerPath: "weatherApi",
@@ -92,7 +21,7 @@ export const weatherApi = createApi({
           longitude: lon,
           timezone: "auto",
           past_days: 1,
-          forecast_days: 14,
+          forecast_days: 15,
           wind_speed_unit: "ms",
           daily: FORECAST_DAILY_FIELDS,
           hourly: FORECAST_HOURLY_FIELDS,

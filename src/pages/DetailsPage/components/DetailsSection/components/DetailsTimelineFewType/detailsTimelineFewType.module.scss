@@ -1,0 +1,17 @@
+.main_wrapper {
+  background-color: $white-bg-opacity-strong-low;
+  backdrop-filter: blur(2px);
+  padding: 12px 15px;
+  border-radius: $default-radius;
+  box-shadow: $default-shadow;
+  width: fit-content;
+  .value_wrapper {
+    display: flex;
+    p {
+      padding: 19px 0;
+      width: 93px;
+      flex: 0 0 93px;
+      text-align: center;
+    }
+  }
+}

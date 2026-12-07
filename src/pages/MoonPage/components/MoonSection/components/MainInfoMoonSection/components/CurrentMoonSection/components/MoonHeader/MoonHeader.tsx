@@ -6,7 +6,7 @@ const MoonHeader = ({ data }: { data: MonthlyDailyDataDays }) => {
 
   return (
     <div className={styles.moon_header}>
-      <img src={moonPhase.icon} alt="" />
+      <img src={moonPhase.icon} alt="moonPhase" />
       <div className={styles.info_header}>
         <p className={styles.info_date}>Сегодня, {formattedDate}</p>
         <p className={styles.info_phase}>{moonPhase.text}</p>

@@ -1,0 +1,17 @@
+.main_wrapper {
+  background-color: $white-bg-opacity-strong-low;
+  backdrop-filter: blur(2px);
+  border-radius: $default-radius;
+  box-shadow: $default-shadow;
+  padding: 12px 15px;
+  :global {
+    svg,
+    rect,
+    g,
+    circle,
+    path,
+    text {
+      outline: none;
+    }
+  }
+}

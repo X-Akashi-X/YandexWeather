@@ -1,6 +1,9 @@
+import { DETAILS_PERIOD } from "@constants/components/details";
 import type {
   defaultCategoryType,
+  getMagneticFieldCategory,
   getMoonPhase,
+  getRoadCategory,
   getUVCategory,
 } from "@utils/categories/categories";
 
@@ -22,6 +25,11 @@ export type DefaultCategoryUV = DefaultCategory & {
   imgUV: string;
   bgGradient: string;
   attributeImgs: string[];
+};
+
+export type DetailedForecastPeriod = {
+  dataPeriod: AdvancedDayItem[];
+  periodTitle: string;
 };
 
 export type PeriodData = {
@@ -50,7 +58,7 @@ export type AdvancedDayItem = {
   advancedDateKey: string;
   advancedDate: string;
   advancedWeekday: string;
-  advancedWeekend: number;
+  advancedWeekdayCode: number;
   morning: PeriodAverages;
   day: PeriodAverages;
   evening: PeriodAverages;
@@ -69,6 +77,7 @@ export type AdvancedDayItem = {
 };
 
 export type AdvancedWeather = {
+  twoWeeks: AdvancedDayItem[];
   tenDays: AdvancedDayItem[];
   oneDay: AdvancedDayItem;
 };
@@ -89,6 +98,17 @@ export type TwoWeekHourlyItem = {
   twoWeekHourlyUV: number;
   twoWeekHourlyUVCategory: ReturnType<typeof getUVCategory>;
   twoWeekHourlyPressure: number;
+  twoWeekHourlyTemperature: string;
+  twoWeekHourlyApparentTemperature: string;
+  twoWeekHourlyWeatherEffect: string;
+  twoWeekHourlyRoadCategory: ReturnType<typeof getRoadCategory>;
+  twoWeekHourlyVisibility: number;
+  twoWeekHourlyWindSpeed: number;
+  twoWeekHourlyWindGusts: number;
+  twoWeekHourlyWindDirectionText: string;
+  twoWeekHourlyWindDirection: number;
+  twoWeekHourlyHumidity: number;
+  twoWeekHourlySoilTemperature: string;
 };
 
 export type TwoWeekDayData = {
@@ -96,6 +116,12 @@ export type TwoWeekDayData = {
   date: number;
   twoWeekUV: number;
   twoWeekUVCategory: ReturnType<typeof getUVCategory>;
+  twoWeekMagneticField: number;
+  twoWeekMagneticFieldCatefory: ReturnType<typeof getMagneticFieldCategory>;
+  twoWeekSunrise: string;
+  twoWeekSunset: string;
+  twoWeekSunDay: string;
+  twoWeekMoonPhase: ReturnType<typeof getMoonPhase>;
   dateKey: string;
   hours: TwoWeekHourlyItem[];
   fullHours: TwoWeekHourlyItem[];
@@ -151,4 +177,17 @@ export type MonthlyDailyData = {
   moonOffsetDay: number;
   isCurrentMonth: boolean;
   monthlyPhases: MonthlyMoonPhaseGroup[];
+};
+
+export type DetailsPeriod = (typeof DETAILS_PERIOD)[number];
+
+export const isDetailsPeriod = (
+  value: string | undefined,
+): value is DetailsPeriod => DETAILS_PERIOD.some((period) => period === value);
+
+export type StickyHeader = {
+  id: number;
+  text: string;
+  startX: number;
+  top: number;
 };

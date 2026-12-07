@@ -28,7 +28,7 @@ const MoonCalendar = ({
             key={day}
           >
             <p className={isWeekend ? styles.weekday : ""}>{day}</p>
-            <img src={moonPhase.icon} alt="" />
+            <img src={moonPhase.icon} alt="moonPhase" />
           </div>
         ))}
       </div>

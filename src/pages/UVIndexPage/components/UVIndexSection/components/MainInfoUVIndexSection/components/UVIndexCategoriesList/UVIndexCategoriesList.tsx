@@ -26,12 +26,16 @@ const UVIndexCategoriesList = () => {
             id,
           }) => (
             <SwiperSlide className={styles.categories_item} key={id}>
-              <img className={styles.category_img} src={categoryImg} alt="" />
+              <img
+                className={styles.category_img}
+                src={categoryImg}
+                alt="category"
+              />
               <p className={styles.category_range}>{categoryRange}</p>
               <p>{category}</p>
               <div className={styles.attributes_wrapper}>
                 {categoryAttributes.map((img) => (
-                  <img src={img} alt="" key={img} />
+                  <img src={img} alt="protect" key={img} />
                 ))}
               </div>
             </SwiperSlide>

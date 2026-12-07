@@ -1,0 +1,53 @@
+.feelings_item {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: $default-radius;
+  box-shadow: $default-shadow;
+  background-color: $white-bg;
+  width: 100%;
+  cursor: pointer;
+  &:hover {
+    box-shadow: $button-shadow-hovered;
+  }
+  transition: all 0.2s ease-in-out;
+  .forecast_wrapper {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    .category_wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      .status_wrapper {
+        width: 45px;
+        height: auto;
+      }
+      .img_moon {
+        width: 35px;
+        height: auto;
+      }
+      p {
+        position: absolute;
+        font-weight: $week-bold-text;
+        top: 13px;
+      }
+    }
+    .title_wrapper {
+      h4 {
+        font-weight: $week-bold-text;
+      }
+      p {
+        font-size: 14px;
+        color: $color-light-grey;
+      }
+    }
+  }
+  .arrow {
+    width: 18px;
+    height: auto;
+    transform: rotate(270deg);
+  }
+}

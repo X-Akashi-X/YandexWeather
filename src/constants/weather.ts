@@ -53,7 +53,7 @@ export const DEFAULT_ONE_DAY = {
   advancedDateKey: "-",
   advancedDate: "-",
   advancedWeekday: "-",
-  advancedWeekend: 0,
+  advancedWeekdayCode: 0,
   morning: DEFAULT_PERIOD_AVERAGES,
   day: DEFAULT_PERIOD_AVERAGES,
   evening: DEFAULT_PERIOD_AVERAGES,

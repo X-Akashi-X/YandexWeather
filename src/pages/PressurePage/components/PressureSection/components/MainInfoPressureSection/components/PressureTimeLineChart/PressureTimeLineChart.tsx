@@ -101,7 +101,7 @@ const PressureTimeLineChart = ({
           onClick={() => scroll(-1)}
           disabled={isStart}
         >
-          <img src={Arrow} alt="" style={{ rotate: "89deg" }} />
+          <img src={Arrow} alt="arrow" style={{ rotate: "89deg" }} />
         </button>
 
         <Swiper
@@ -208,7 +208,7 @@ const PressureTimeLineChart = ({
           onClick={() => scroll(1)}
           disabled={isEnd}
         >
-          <img src={Arrow} alt="" style={{ rotate: "269deg" }} />
+          <img src={Arrow} alt="arrow" style={{ rotate: "269deg" }} />
         </button>
       </div>
       <div className={styles.category_wrapper}>

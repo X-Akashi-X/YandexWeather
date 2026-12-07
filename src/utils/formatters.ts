@@ -14,7 +14,13 @@ import {
   TODAY,
   TOMORROW,
 } from "@constants/daysCodes";
-import type { isFirstOnMonthDay } from "@ts/utils";
+import type { isFirstOnMonthDay, RoadSegment } from "@ts/utils";
+import type {
+  AdvancedDayItem,
+  DetailsPeriod,
+  TwoWeekDayData,
+  TwoWeekHourlyItem,
+} from "@ts/weather";
 
 /**
  * Converts a wind direction angle in degrees into a localized cardinal or intercardinal compass label.
@@ -92,15 +98,20 @@ export function shouldShowDash(min: number, max: number) {
  *
  * @param i - The zero-based index of the day in the forecast list.
  * @param weekend - The day of the week index (0 for Sunday through 6 for Saturday).
+ * @param dateKey - The Date form - "xxxx-xx-xx".
  * @returns An object containing `id` and boolean `data-detailed-*` attributes for styling hooks.
  */
-export function getDayItemAttributes(i: number, weekend: number) {
+export function getDayItemAttributes(
+  i: number,
+  weekdayCode: number,
+  dateKey: string,
+) {
   return {
-    id: `day-${i}`,
+    id: `day-${dateKey}`,
     "data-detailed-today": i === TODAY,
     "data-detailed-tomorrow": i === TOMORROW,
     "data-detailed-midweek": i === MIDWEEK,
-    "data-detailed-weekend": weekend === SATURDAY || weekend === SUNDAY,
+    "data-detailed-weekend": weekdayCode === SATURDAY || weekdayCode === SUNDAY,
   };
 }
 
@@ -111,9 +122,26 @@ export function getDayItemAttributes(i: number, weekend: number) {
  * @param weekday - The fallback localized weekday string.
  * @returns `"Сегодня"` for today, `"Завтра"` for tomorrow, or the provided `weekday` string.
  */
-export function getDayItemDayLabel(i: number, weekday: string) {
-  if (i === TODAY) return "Сегодня";
-  if (i === TOMORROW) return "Завтра";
+export function getDayItemDayLabel(weekday: string) {
+  const todayDate = new Date();
+  const tomorrowDate = new Date(todayDate);
+  tomorrowDate.setDate(todayDate.getDate() + 1);
+
+  const getLabels = (date: Date) => ({
+    short: date.toLocaleDateString("ru-RU", {
+      weekday: "short",
+      day: "numeric",
+    }),
+    long: date.toLocaleDateString("ru-RU", {
+      weekday: "long",
+    }),
+  });
+
+  const today = getLabels(todayDate);
+  const tomorrow = getLabels(tomorrowDate);
+
+  if (Object.values(today).includes(weekday)) return "Сегодня";
+  if (Object.values(tomorrow).includes(weekday)) return "Завтра";
   return weekday;
 }
 
@@ -158,4 +186,183 @@ export const calcMoonPhase = (
   const cycles = daysSince / SYNODIC_MONTH;
 
   return ((cycles % 1) + 1) % 1;
+};
+
+/**
+ * Converts a `Date` object into a `YYYY-MM-DD` string key.
+ *
+ * @param date - The source date.
+ * @returns A formatted date string in the local timezone (e.g., `"2026-11-20"`).
+ */
+const getDateKey = (date: Date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+/**
+ * Returns a new date shifted by the specified number of days.
+ * Sets the time to 12:00 PM to prevent daylight saving time (DST) shifts.
+ *
+ * @param date - The base date.
+ * @param amount - Number of days to add (can be negative).
+ * @returns A new `Date` instance.
+ */
+const addDays = (date: Date, amount: number) => {
+  const result = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+    12,
+  );
+
+  result.setDate(result.getDate() + amount);
+
+  return result;
+};
+
+/**
+ * Calculates date keys (`YYYY-MM-DD`) for the upcoming weekend.
+ * If today is Sunday, returns only today's key.
+ * Otherwise, returns keys for the upcoming Saturday and Sunday.
+ *
+ * @returns An array of weekend date keys.
+ */
+const getWeekendDaysKeys = () => {
+  const today = new Date();
+  const weekday = today.getDay();
+
+  if (weekday === 0) {
+    return [getDateKey(today)];
+  }
+
+  const daysUntilSaturday = (6 - weekday + 7) % 7;
+
+  const saturday = addDays(today, daysUntilSaturday);
+  const sunday = addDays(saturday, 1);
+
+  return [getDateKey(saturday), getDateKey(sunday)];
+};
+
+/**
+ * Filters a generic array of weather forecast items by the selected time period
+ * and generates a corresponding localized display title.
+ *
+ * @typeParam T - The forecast item type (e.g., `AdvancedDayItem` or `TwoWeekDayData`).
+ * @param data - Raw array of daily forecast items to filter.
+ * @param period - Selected forecast period (`"today"`, `"tomorrow"`, `"weekend"`, or a numeric day count string such as `"7"`).
+ * @param getItemDateKey - Selector callback that extracts a `YYYY-MM-DD` date key string from a forecast item.
+ * @returns An object containing the filtered `dataPeriod` array and the localized `periodTitle`.
+ */
+export const getDetailsDays = <T>(
+  data: T[],
+  period: DetailsPeriod,
+  getItemDateKey: (item: T) => string,
+) => {
+  switch (period) {
+    case "today": {
+      const today = getDateKey(new Date());
+
+      return {
+        dataPeriod: data.filter((day) => getItemDateKey(day) === today),
+        periodTitle: "сегодня",
+      };
+    }
+
+    case "tomorrow": {
+      const tomorrow = getDateKey(addDays(new Date(), 1));
+
+      return {
+        dataPeriod: data.filter((day) => getItemDateKey(day) === tomorrow),
+        periodTitle: "завтра",
+      };
+    }
+
+    case "weekend": {
+      const weekendDates = new Set(getWeekendDaysKeys());
+
+      return {
+        dataPeriod: data.filter((day) => weekendDates.has(getItemDateKey(day))),
+        periodTitle: "выходные",
+      };
+    }
+
+    default: {
+      const daysCount = parseInt(period, 10);
+
+      return {
+        dataPeriod: data.slice(0, daysCount),
+        periodTitle: `${daysCount} дней`,
+      };
+    }
+  }
+};
+
+/**
+ * Extracts the `YYYY-MM-DD` date key from an `AdvancedDayItem` object.
+ * Intended to be used as a `getItemDateKey` selector for {@link getDetailsDays}.
+ *
+ * @param day - The advanced daily forecast item.
+ * @returns The item's `advancedDateKey` string.
+ */
+export const getAdvancedTwoWeeks = (day: AdvancedDayItem) => {
+  return day.advancedDateKey;
+};
+
+/**
+ * Extracts the `YYYY-MM-DD` date key from a `TwoWeekDayData` object.
+ * Intended to be used as a `getItemDateKey` selector for {@link getDetailsDays}.
+ *
+ * @param day - The two-week hourly forecast day item.
+ * @returns The item's `dateKey` string.
+ */
+export const getTwoWeekHourly = (day: TwoWeekDayData) => {
+  return day.dateKey;
+};
+
+/**
+ * Groups consecutive hourly forecast items with identical road condition categories
+ * (`text` and `fill`) into contiguous index ranges.
+ *
+ * Useful for rendering merged timeline blocks or colored road status segments
+ * across hourly charts without repeating identical adjacent labels.
+ *
+ * @param hours - Array of hourly forecast items containing `twoWeekHourlyRoadCategory`.
+ * @returns An array of {@link RoadSegment} objects, each defining `startIndex`, `endIndex`, `text`, and `fill`.
+ */
+export const getRoadSegments = (hours: TwoWeekHourlyItem[]) => {
+  return hours.reduce<RoadSegment[]>((segments, hour, index) => {
+    const { text, fill } = hour.twoWeekHourlyRoadCategory;
+
+    const lastSegment = segments[segments.length - 1];
+
+    if (lastSegment && lastSegment.text === text && lastSegment.fill === fill) {
+      lastSegment.endIndex = index;
+    } else {
+      segments.push({
+        startIndex: index,
+        endIndex: index,
+        text,
+        fill,
+      });
+    }
+
+    return segments;
+  }, []);
+};
+
+/**
+ * Generates a random integer within the specified range `[min, max]`.
+ *
+ * Note: Uses `Math.round()`, which can occasionally produce `max + 1`
+ * and slightly skew the probability distribution at the range boundaries.
+ *
+ * @param min - The lower bound of the range.
+ * @param max - The upper bound of the range.
+ * @returns A random integer between `min` and `max`.
+ */
+export const getRandomInteger = (min: number, max: number) => {
+  return Math.round(Math.random() * (max - min + 1) + min);
 };

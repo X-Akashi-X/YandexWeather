@@ -3,3 +3,8 @@ export type MoonCalendarState = {
   activeMonthIndex: number | null;
   selectedDay: { monthlyIndex: number; day: number } | null;
 };
+
+export type DetailsState = {
+  activeTab: string;
+  activeHourlyData: string | null;
+};

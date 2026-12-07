@@ -1,0 +1,26 @@
+.section_wrapper {
+  background-color: $blue-light-contrast-bg;
+  border-radius: 20px 20px 0 0;
+  padding: 16px 0 24px 24px;
+  margin-bottom: -15px;
+  h2 {
+    margin-bottom: 20px;
+  }
+  .nav_wrapper {
+    overflow: hidden;
+    :global(.swiper-slide) {
+      max-width: fit-content;
+      padding-bottom: 8px;
+    }
+    .nav_item {
+      font-weight: bold;
+      color: $color-light-blue;
+      cursor: pointer;
+      font-size: 17px;
+      &.active {
+        font-weight: $week-bold-text;
+        color: inherit;
+      }
+    }
+  }
+}

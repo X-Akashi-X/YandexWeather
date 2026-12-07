@@ -1,0 +1,40 @@
+.main_wrapper {
+  background-color: $white-bg-opacity-strong-low;
+  backdrop-filter: blur(2px);
+  padding: 12px 12px 16px 25px;
+  border-radius: $default-radius;
+  box-shadow: $default-shadow;
+  margin-bottom: 15px;
+  h3 {
+    font-weight: $week-bold-text;
+    margin-bottom: 15px;
+  }
+  .generals_wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 8px;
+    padding-left: 4px;
+    justify-content: space-between;
+    .generals_item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      .title {
+        color: $color-light-grey;
+        width: 56%;
+      }
+      .value {
+        width: 44%;
+      }
+    }
+  }
+}
+
+@media (max-width: $tablet-screen) {
+  .main_wrapper {
+    .generals_wrapper {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -1,0 +1,123 @@
+.section_wrapper {
+  padding: 16px 20px;
+  border-radius: $default-radius;
+  background-color: $white-bg;
+  overflow: hidden;
+  .chart_viewport {
+    position: relative;
+    width: 100%;
+    margin-bottom: 15px;
+    .charts_wrapper {
+      cursor: pointer;
+      .slide {
+        position: relative;
+        isolation: isolate;
+        &::before {
+          content: "";
+          display: block;
+          position: absolute;
+          top: 0;
+          left: 0;
+          bottom: 0;
+          right: 0;
+          z-index: 0;
+          pointer-events: none;
+          background-image: url("@assets/icons/detailsPage/blueLine.svg");
+          background-size: 93px 100%;
+          background-repeat: repeat;
+          background-position: 108px;
+          mask-image: linear-gradient(
+            to right,
+            transparent 0,
+            transparent 93px,
+            #000 94px,
+            #000 calc(100% - 41px),
+            transparent calc(100% - 40px)
+          );
+          mask-image: linear-gradient(
+            to right,
+            transparent 0,
+            transparent 93px,
+            #000 94px,
+            #000 calc(100% - 41px),
+            transparent calc(100% - 40px)
+          );
+        }
+        > * {
+          position: relative;
+          z-index: 1;
+        }
+      }
+      :global(.swiper-wrapper) {
+        max-width: fit-content;
+      }
+      :global(.swiper-slide) {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+    .arrow_left,
+    .arrow_right {
+      position: absolute;
+      top: 9px;
+      transform: translateY(-50%);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 16px;
+      border: none;
+      border-radius: $strong-radius;
+      background-color: rgba(227, 228, 230, 1);
+      box-shadow: $default-shadow;
+      line-height: 1;
+      color: black;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+      img {
+        width: 12px;
+      }
+
+      &:hover {
+        transform: translateY(-50%) scale(1.05);
+      }
+
+      &:active {
+        transform: translateY(-50%) scale(0.95);
+      }
+
+      &:disabled {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    .arrow_left {
+      left: 16px;
+    }
+
+    .arrow_right {
+      right: 16px;
+    }
+
+    .sticky_overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      pointer-events: none;
+    }
+  }
+}
+
+@media (max-width: $tablet-screen) {
+  .section_wrapper {
+    .chart_viewport {
+      .arrow_left,
+      .arrow_right {
+        display: none;
+      }
+    }
+  }
+}
